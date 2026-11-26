@@ -1,0 +1,89 @@
+<div align="center">
+  <a href="https://0osigma.github.io/AccelerateMD/"><img src="assets/readme-banner-terminal.png" alt="AccelerateMD" width="100%"></a>
+  <h3>Can coding agents speed up molecular dynamics?</h3>
+  <p>
+    <a href="https://0osigma.github.io/AccelerateMD/"><img src="assets/readme-blog.png" alt="Read the blog" width="134" height="42"></a>
+    <a href="#leaderboard"><img src="assets/readme-results.png" alt="Explore results" width="146" height="42"></a>
+    <a href="#run-the-benchmark"><img src="assets/readme-quick-start.png" alt="Quick start" width="120" height="42"></a>
+  </p>
+</div>
+
+AccelerateMD compares six models on the task of optimizing molecular dynamics. Each agent starts from OpenMM 8.4.0 in a Docker sandbox and has eight hours on a single NVIDIA RTX 5090. Claude Opus 5.5 led the benchmark with a 2.104× overall speedup over stock OpenMM across six test systems.
+
+This benchmark gives us a well-defined starting point for exploring how agents could accelerate scientific computing and shorten research iteration cycles. It also lets us investigate where recursive self-improvement (RSI) might be useful in scientific computing.
+
+## How a run works
+
+Agent optimization and final evaluation run in separate, isolated sandboxes. During the eight-hour optimization phase, the agent can repeatedly profile OpenMM and run correctness checks and Public Tests to guide its changes. For the final evaluation, the Private Verifier rebuilds OpenMM from the submitted source in its own sandbox, checks correctness on hidden test systems, and measures performance after the checks pass.
+
+![AccelerateMD evaluation framework showing the agent's optimization loop and the independent final verifier](assets/evaluation-framework.png)
+
+## Leaderboard
+
+### Overall Score
+
+[![Overall Score by model and harness, led by Claude Opus 5.5 at 0.5247](assets/leaderboard.png)](https://0osigma.github.io/AccelerateMD/#harbor-scores "Open the interactive leaderboard")
+
+Overall Score measures the fraction of runtime saved across six private test systems. For each build, we sum the median runtimes for the six systems. The score is `max(0, 1 − optimized total / stock total)`. Claude Opus 5.5 scored 0.5247, saving 52.47% of the total runtime for a 2.104× overall speedup.
+
+### Speedup by Private Test System
+
+[![Grouped speedup bars for all six models across the six private test systems](assets/private-system-speedups.png)](https://0osigma.github.io/AccelerateMD/#case-speedups "Open the interactive private test system chart")
+
+### Speedup by RBFE Test System
+
+[![Grouped speedup bars for four RBFE systems using cumulative complex and solvent runtimes](assets/rbfe-system-speedups.png)](https://0osigma.github.io/AccelerateMD/#rbfe-speedups "Open the interactive RBFE chart")
+
+These tests measure production sampling in OpenFE relative binding free energy (RBFE) calculations. Speedup is the mean stock runtime divided by the optimized runtime, using the sum of the complex and solvent legs with 11 replicas per leg.
+
+## Agent trajectory explorer
+
+### Watch a run
+
+[![Best Public speedup over eight hours for all six models](assets/agent-trajectories.png)](https://0osigma.github.io/AccelerateMD/#optimization-trajectories "Open the interactive trajectory explorer")
+
+### How Claude Opus 5.5 Optimized OpenMM
+
+[![Five milestones on the Claude Opus 5.5 Public speedup trajectory, from cutting redundant work to keeping neighbor lists longer](assets/opus-optimization-milestones.png)](https://0osigma.github.io/AccelerateMD/#opus-panel "Open the interactive Opus optimization milestones")
+
+We’ve open-sourced the full run traces for all six models. See the blog for a detailed analysis of which changes delivered speedups, how agents tested their candidates, and where progress stalled.
+
+<p align="center">
+  <a href="https://0osigma.github.io/AccelerateMD/"><img src="assets/readme-blog.png" alt="Read the blog" width="134" height="42"></a>
+</p>
+
+## Run the benchmark
+
+The task is published as the Harbor dataset [`1w23sss/openmm-cuda-opt`](https://hub.harborframework.com/tasks/1w23sss/openmm-cuda-opt/latest).
+
+Use a Linux machine with Python 3.12 or newer, Docker Compose, the NVIDIA Container Toolkit, and one idle NVIDIA GPU with a driver compatible with CUDA 13.1. The command runs one Claude Code trial with an eight-hour agent budget and a separate final verifier. Harbor downloads revision 1 of the public task.
+
+```sh
+python3 -m pip install 'harbor==0.27.0'
+export ANTHROPIC_API_KEY='YOUR_ANTHROPIC_API_KEY'
+
+harbor run -t '1w23sss/openmm-cuda-opt@1' \
+  -e docker -a claude-code -m 'anthropic/claude-opus-5-5' \
+  --effort high -n 1
+```
+
+## Acknowledgements
+
+We thank the [NVIDIA cuPotential](https://github.com/NVIDIA/cuPotential) team for demonstrating the potential for further speedups in OpenMM. We selected our six private test systems from the project's benchmark suite.
+
+We thank the [Harbor](https://github.com/harbor-framework/harbor) team for providing the framework we used to evaluate coding agents.
+
+We also thank the teams behind [Accelerate Bench](https://github.com/AdAstraAbyssoque/accelerate-bench), [ResearchBoost-Agent](https://github.com/DAGroup-PKU/ResearchBoost-Agent/tree/bench), and [Infrathon](https://github.com/InfrathonX/Infrathon) for advancing the evaluation of AI and high-performance computing infrastructure.
+
+## Citation
+
+If you use this benchmark, its results, or the run traces in your research, please cite the project report.
+
+```bibtex
+@misc{acceleratemd2026,
+  author  = {{AccelerateMD contributors}},
+  title   = {{AccelerateMD}: Can Coding Agents Speed Up Molecular Dynamics?},
+  year    = {2026},
+  url     = {https://0osigma.github.io/AccelerateMD/}
+}
+```

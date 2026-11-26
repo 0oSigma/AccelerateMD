@@ -46,7 +46,7 @@ These tests measure production sampling in OpenFE relative binding free energy (
 
 [![Five milestones on the Claude Opus 5.5 Public speedup trajectory, from cutting redundant work to keeping neighbor lists longer](assets/opus-optimization-milestones.png)](https://0osigma.github.io/AccelerateMD/#opus-panel "Open the interactive Opus optimization milestones")
 
-We’ve open-sourced the full run traces for all six models. See the blog for a detailed analysis of which changes delivered speedups, how agents tested their candidates, and where progress stalled.
+We’ve publicly released the full run traces for all six models. See the blog for a detailed analysis of which changes delivered speedups, how agents tested their candidates, and where progress stalled.
 
 <p align="center">
   <a href="https://0osigma.github.io/AccelerateMD/"><img src="assets/readme-blog.png" alt="Read the blog" width="134" height="42"></a>
@@ -66,6 +66,12 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
   -e docker -a claude-code -m 'anthropic/claude-opus-5-5' \
   --effort high -n 1
 ```
+
+## Roadmap
+
+1. Continue optimizing OpenMM CUDA.
+2. Quantify the incremental gains from specialized harnesses.
+3. Explore how to build autonomous performance optimization agents that can identify bottlenecks, modify code, validate results, and iterate, moving from AI4Infra toward AI4AI.
 
 ## Acknowledgements
 
@@ -87,3 +93,9 @@ If you use this benchmark, its results, or the run traces in your research, plea
   url     = {https://0osigma.github.io/AccelerateMD/}
 }
 ```
+
+## License
+
+The original project documentation, figures, and published run traces are licensed under CC BY-NC 4.0 to the extent the AccelerateMD contributors hold the rights to license those materials. You may share and adapt them for noncommercial purposes with attribution. Commercial reuse requires separate permission. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+
+Third-party materials are governed by their respective terms. Future releases of modified OpenMM source code will follow the applicable upstream licenses, including the LGPL for the CUDA platform. [OpenMM 8.4.0 licensing](https://github.com/openmm/openmm/blob/8.4.0/docs-source/usersguide/library/01_introduction.rst#license)

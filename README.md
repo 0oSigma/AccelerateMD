@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://0osigma.github.io/AccelerateMD/"><img src="assets/readme-banner.gif" alt="AccelerateMD" width="100%"></a>
-  <h3>Can coding agents speed up molecular dynamics?</h3>
+  <h1>Can coding agents speed up molecular dynamics?</h1>
   <p>
     <a href="https://0osigma.github.io/AccelerateMD/"><img src="assets/readme-blog.png" alt="Read the blog" width="134" height="42"></a>
     <a href="#leaderboard"><img src="assets/readme-results.png" alt="Explore results" width="146" height="42"></a>
@@ -8,7 +8,7 @@
   </p>
 </div>
 
-AccelerateMD compares six models on the task of optimizing molecular dynamics. Each agent starts from OpenMM 8.4.0 in a Docker sandbox and has eight hours on a single NVIDIA RTX 5090. Claude Opus 5.5 led the benchmark with a 2.104× overall speedup over stock OpenMM across six test systems.
+AccelerateMD compares eight models on the task of optimizing molecular dynamics in OpenMM 8.4.0. The original runs gave each agent eight hours on a single NVIDIA GeForce RTX 5090 in a Docker sandbox. Gemini 4 Neon reached a 2.73× overall speedup over stock OpenMM at eight hours and 2.99× at 20 hours across six test systems.
 
 This benchmark gives us a well-defined starting point for exploring how agents could accelerate scientific computing and shorten research iteration cycles. It also lets us investigate where recursive self-improvement (RSI) might be useful in scientific computing.
 
@@ -22,31 +22,31 @@ Agent optimization and final evaluation run in separate, isolated sandboxes. Dur
 
 ### Overall Score
 
-[![Overall Score by model and harness, led by Claude Opus 5.5 at 0.5247](assets/leaderboard.png)](https://0osigma.github.io/AccelerateMD/#harbor-scores "Open the interactive leaderboard")
+[![Overall Score by model and run, led by Gemini 4 Neon at 20 hours](assets/leaderboard.png)](https://0osigma.github.io/AccelerateMD/#harbor-scores "Open the interactive leaderboard")
 
-Overall Score measures the fraction of runtime saved across six private test systems. For each build, we sum the median runtimes for the six systems. The score is `max(0, 1 − optimized total / stock total)`. Claude Opus 5.5 scored 0.5247, saving 52.47% of the total runtime for a 2.104× overall speedup.
+Overall Score is `max(0, 1 − optimized total / baseline total)` across the six private test systems, using a shared 12.40-second stock OpenMM baseline. The dashed lines show RTX 5090 timing references for NVIDIA cuPotential. The build without Prolate reached 3.00× and passed the accuracy checks on five of six systems. The build with Prolate failed the accuracy checks on all six.
 
 ### Speedup by Private Test System
 
-[![Grouped speedup bars for all six models across the six private test systems](assets/private-system-speedups.png)](https://0osigma.github.io/AccelerateMD/#case-speedups "Open the interactive private test system chart")
+[![Grouped speedup bars for nine runs across the six private molecular dynamics test systems](assets/private-system-speedups.png)](https://0osigma.github.io/AccelerateMD/#case-speedups "Open the interactive private test system chart")
 
 ### Speedup by RBFE Test System
 
-[![Grouped speedup bars for four RBFE systems using cumulative complex and solvent runtimes](assets/rbfe-system-speedups.png)](https://0osigma.github.io/AccelerateMD/#rbfe-speedups "Open the interactive RBFE chart")
+[![Grouped speedup bars for nine runs across four RBFE systems using cumulative complex and solvent runtimes](assets/rbfe-system-speedups.png)](https://0osigma.github.io/AccelerateMD/#rbfe-speedups "Open the interactive RBFE chart")
 
-These tests measure production sampling in OpenFE relative binding free energy (RBFE) calculations. Speedup is the mean stock runtime divided by the optimized runtime, using the sum of the complex and solvent legs with 11 replicas per leg.
+These tests measure production sampling in OpenFE relative binding free energy (RBFE) calculations. Speedup is the mean stock runtime divided by the optimized runtime, using the sum of the complex and solvent legs with 11 replicas per leg. The benefit of a molecular dynamics optimization depends on whether the optimized code path runs in the relative binding free energy perturbation tests and on its share of total runtime.
 
 ## Agent trajectory explorer
 
 ### Watch a run
 
-[![Best Public speedup over eight hours for all six models](assets/agent-trajectories.png)](https://0osigma.github.io/AccelerateMD/#optimization-trajectories "Open the interactive trajectory explorer")
+[![Best Public speedup over eight hours for eight models](assets/agent-trajectories.png)](https://0osigma.github.io/AccelerateMD/#optimization-trajectories "Open the interactive trajectory explorer")
 
 ### How Claude Opus 5.5 Optimized OpenMM
 
 [![Five milestones on the Claude Opus 5.5 Public speedup trajectory, from cutting redundant work to keeping neighbor lists longer](assets/opus-optimization-milestones.png)](https://0osigma.github.io/AccelerateMD/#opus-panel "Open the interactive Opus optimization milestones")
 
-We’ve publicly released the full run traces for all six models. See the blog for a detailed analysis of which changes delivered speedups, how agents tested their candidates, and where progress stalled.
+The explorer shows Public evaluation histories for eight models and links to the available trajectory records. The blog describes which changes delivered speedups, how agents tested their candidates, and where progress stalled.
 
 <p align="center">
   <a href="https://0osigma.github.io/AccelerateMD/"><img src="assets/readme-blog.png" alt="Read the blog" width="134" height="42"></a>

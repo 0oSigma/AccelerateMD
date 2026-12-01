@@ -5,8 +5,8 @@ function initOpenMMAnalysis(models, explorer) {
     ...data.models[model.id], id: model.id, name: model.name, color: model.color
   }));
   const format = value => value.toLocaleString("en-US", {maximumFractionDigits: 1});
-  const speed = value => value.toFixed(3) + "×";
-  const percent = value => value.toFixed(1) + "%";
+  const speed = value => value.toFixed(2) + "×";
+  const percent = value => value.toFixed(2) + "%";
 
   function element(tag, className, label) {
     const node = document.createElement(tag);
@@ -283,24 +283,6 @@ function initOpenMMAnalysis(models, explorer) {
     container.append(map);
   }
 
-  mount("analysis-hours-chart", "各小时的 Public 请求", [
-    {key: "mode", label: "请求类型", options: [["test", "测试"], ["profile", "Profile"]]}
-  ], (container, mark, state) => {
-    const isProfile = state.view.mode === "profile";
-    const hours = Array.from({length: 8}, (_, i) => i + "–" + (i + 1));
-    renderHeatmap(container, mark, state, hours, model => model.hours.map((groups, i) => {
-      const parts = isProfile ? [groups[3]] : groups.slice(0, 3);
-      const count = parts.reduce((sum, part) => sum + part[0], 0);
-      const passed = parts.reduce((sum, part) => sum + part[1], 0);
-      const lines = [["请求", String(count)], ["返回成功", String(passed)]];
-      if (!isProfile) ["全套", "单案例", "仅正确性"].forEach((label, index) => {
-        lines.push([label, String(parts[index][0])]);
-      });
-      return {count, title: model.short + " · 第 " + hours[i] + " 小时", lines};
-    }));
-    container.append(element("p", "analysis-axis-caption", "距模型启动的小时数"));
-  });
-
   mount("analysis-workflow-chart", "Tool Calls and Full Public Test Results", [
     {key: "type", label: "Chart view", options: [["workflow", "Tool calls"], ["outcomes", "Full test results"]]},
     {key: "unit", label: "Unit", options: [["share", "Share"], ["count", "Count"]]}
@@ -372,7 +354,7 @@ function initOpenMMAnalysis(models, explorer) {
       const info = {
         model, title: model.short + " · " + experiment.experiment,
         lines: value === null ? [["结果", failure], ["父版本", parent]] : [
-          ["候选用时中位数", value.toFixed(3) + " 秒"], ["成功全测", String(times.length)],
+          ["候选用时中位数", value.toFixed(2) + " 秒"], ["成功全测", String(times.length)],
           ["加速比中位数", speed(median(speedups))], ["父版本", parent],
         ], note: description
       };
@@ -382,7 +364,7 @@ function initOpenMMAnalysis(models, explorer) {
         node.style.height = value / limit * 100 + "%";
         node.style.setProperty("--mark-color", model.color);
       }
-      node.append(element("span", "analysis-bar-value", value === null ? "×" : value.toFixed(3)));
+      node.append(element("span", "analysis-bar-value", value === null ? "×" : value.toFixed(2)));
       group.append(node, element("span", "analysis-exp-label", label));
       chart.append(group);
     }
@@ -408,7 +390,7 @@ function initOpenMMAnalysis(models, explorer) {
     const scatter = element("div", "analysis-scatter");
     const scale = value => (value - 1) / 1.8 * 100;
     for (const value of [1, 1.5, 2, 2.5]) {
-      const tick = element("span", "analysis-scatter-y", value.toFixed(1) + "×");
+      const tick = element("span", "analysis-scatter-y", value.toFixed(2) + "×");
       tick.style.bottom = scale(value) + "%";
       scatter.append(tick);
     }

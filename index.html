@@ -23,7 +23,7 @@
     figure { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
     :focus-visible { outline: 2px solid #2565b3; outline-offset: 2px; }
     .plot { position: relative; }
-    #comparison figure, #opus-panel figure { background: transparent; border: 0; border-radius: 0; }
+    #comparison figure, .milestone-panel figure { background: transparent; border: 0; border-radius: 0; }
     .axis-title { margin: 13px 0 4px; font-size: 13px; font-weight: 650; color: var(--muted); }
     canvas { display: block; width: 100%; height: clamp(320px, 46vh, 510px); }
     .tooltip {
@@ -36,7 +36,7 @@
     .tooltip-row { display: flex; align-items: center; gap: 7px; padding: 3px 0; }
     .tooltip-row b { margin-left: auto; padding-left: 9px; }
     .tooltip small { color: var(--muted); }
-    .tooltip .trajectory-hint, #opus-panel .hover .trajectory-hint {
+    .tooltip .trajectory-hint, .milestone-panel .hover .trajectory-hint {
       margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border);
       color: var(--ink); font-size: 11px; font-weight: 650;
     }
@@ -73,52 +73,71 @@
       --muted: #67584f;
       --trace: #a94e36;
       --grid: #eadfd8;
+      --milestone-baseline: #94857c;
+      --milestone-guide: #9c796a;
+    }
+    #gemini-panel {
+      --ink: #19372f;
+      --muted: #47635b;
+      --trace: #098772;
+      --grid: #dbeae5;
+      --milestone-baseline: #718b82;
+      --milestone-guide: #548378;
+    }
+    .milestone-panel {
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    #opus-panel > .prose { margin: 16px 0 4px; }
-    #opus-panel canvas { display: block; width: 100%; height: clamp(380px, 53vh, 520px); }
-    #opus-panel .pin {
+    .milestone-panel > .prose { margin: 16px 0 4px; }
+    .milestone-panel canvas { display: block; width: 100%; height: clamp(380px, 53vh, 520px); }
+    .milestone-panel .pin {
       position: absolute; transform: translate(-50%, -50%); width: 31px; height: 31px; padding: 0;
       border: 0; background: transparent; display: grid; place-items: center; color: #fff; cursor: pointer;
     }
-    #opus-panel .pin span {
+    .milestone-panel .pin span {
       width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 2px solid #fff;
       background: var(--trace); font-size: 12px; font-weight: 700;
     }
-    #opus-panel .pin[aria-pressed="true"] span { outline: 1px solid var(--trace); }
-    #opus-panel :focus-visible { outline: 2px solid var(--trace); outline-offset: 2px; }
-    #opus-panel figcaption { color: var(--muted); font-size: 13px; line-height: 1.65; }
-    #opus-panel .hover {
+    .milestone-panel .pin[aria-pressed="true"] span { outline: 1px solid var(--trace); }
+    .milestone-panel :focus-visible { outline: 2px solid var(--trace); outline-offset: 2px; }
+    .milestone-panel figcaption { color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .milestone-panel .hover {
       position: absolute; pointer-events: none; z-index: 2; padding: 9px 11px; background: #fff;
       border: 1px solid var(--grid); border-radius: 5px; box-shadow: 0 4px 16px #3028211c;
       font-size: 13px; max-width: min(290px, calc(100% - 12px)); line-height: 1.45;
     }
-    #opus-panel .hover strong { display: block; color: var(--ink); }
-    #opus-panel .hover span { color: var(--muted); }
-    #opus-panel .details { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--grid); }
-    #opus-panel .details-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
-    #opus-panel .details h4 { font-size: 17px; line-height: 1.35; margin: 0; }
-    #opus-panel .nav { display: flex; gap: 14px; align-items: center; }
-    #opus-panel .nav button { font: inherit; font-size: 12px; min-height: 30px; padding: 4px 0; color: var(--ink); background: transparent; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
-    #opus-panel .nav button:disabled { color: var(--muted); opacity: .52; cursor: default; }
-    #opus-panel .details p { margin: 9px 0 0; font-size: 13px; line-height: 1.6; }
-    #opus-panel .metrics { color: var(--muted); font-variant-numeric: tabular-nums; }
-    #opus-panel .metrics strong { color: var(--trace); }
+    .milestone-panel .hover strong { display: block; color: var(--ink); }
+    .milestone-panel .hover span { color: var(--muted); }
+    .milestone-panel .details { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--grid); }
+    .milestone-panel .details-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .milestone-panel .details h4 { font-size: 17px; line-height: 1.35; margin: 0; }
+    .milestone-panel .nav { display: flex; gap: 14px; align-items: center; }
+    .milestone-panel .nav button { font: inherit; font-size: 12px; min-height: 30px; padding: 4px 0; color: var(--ink); background: transparent; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+    .milestone-panel .nav button:disabled { color: var(--muted); opacity: .52; cursor: default; }
+    .milestone-panel .details p { margin: 9px 0 0; font-size: 13px; line-height: 1.6; }
+    .milestone-panel .metrics { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .milestone-panel .metrics strong { color: var(--trace); }
     @media (max-width: 740px) {
-      #opus-panel canvas { height: 340px; }
-      #opus-panel .pin { width: 35px; height: 35px; }
+      .milestone-panel canvas { height: 340px; }
+      .milestone-panel .pin { width: 35px; height: 35px; }
     }
     #harbor-scores {
       --score-label-width: clamp(185px, 24%, 275px);
       --score-value-space: 54px;
     }
     #harbor-scores figure { background: transparent; border: 0; border-radius: 0; }
+    .score-plot { position: relative; }
     .score-bars { list-style: none; padding: 0; margin: 0; }
-    .score-row, .score-axis {
+    .score-row, .score-axis, .score-reference-layer {
       display: grid; grid-template-columns: var(--score-label-width) minmax(0, 1fr);
       padding-right: var(--score-value-space);
+    }
+    .score-reference-layer { position: absolute; inset: 0; pointer-events: none; }
+    .score-reference-track { grid-column: 2; position: relative; margin-inline: 1px; }
+    .score-reference-line {
+      position: absolute; inset-block: 0; left: var(--reference-position);
+      border-left: 2px dashed var(--reference-color);
     }
     .score-row {
       --score-low: color-mix(in srgb, var(--series-color) 23%, white);
@@ -128,6 +147,7 @@
     .score-row[data-model="codex-sol"] { --score-low: #9b9b9b; --score-high: #535353; }
     .score-name { display: flex; align-items: center; gap: 10px; padding-right: 10px; min-width: 0; font-size: 14px; }
     .score-name img { width: 26px; height: 26px; flex: none; }
+    .score-model-swatch { width: 11px; height: 11px; margin-inline: 7px 8px; border-radius: 50%; flex: none; background: var(--series-color); }
     .score-identity { display: grid; gap: 3px; min-width: 0; line-height: 1.2; }
     .score-model-name { overflow-wrap: anywhere; }
     .score-harness { color: var(--muted); font-size: 11px; white-space: nowrap; }
@@ -135,7 +155,7 @@
     .score-track {
       display: flex; align-items: center; position: relative; min-width: 0;
       border-inline: 1px solid #e3e9e9;
-      background: repeating-linear-gradient(to right, transparent 0 calc(100% / 6 - 1px), #e3e9e9 calc(100% / 6 - 1px) calc(100% / 6));
+      background: repeating-linear-gradient(to right, transparent 0 calc(100% / var(--score-intervals, 6) - 1px), #e3e9e9 calc(100% / var(--score-intervals, 6) - 1px) calc(100% / var(--score-intervals, 6)));
     }
     .score-bar {
       width: var(--score-width); height: 55%;
@@ -144,10 +164,12 @@
     .score-tooltip {
       visibility: hidden; top: auto; bottom: calc(50% + 10px); left: 0;
       max-width: calc(100% + var(--score-value-space) - 4px);
+      white-space: pre-line; line-height: 1.6;
     }
     .score-bar:is(:hover, :focus-visible) ~ .score-tooltip { visibility: visible; }
     .score-value {
-      position: absolute; left: calc(var(--score-width) + 8px); white-space: nowrap;
+      position: absolute; z-index: 1; left: calc(var(--score-width) + 8px); white-space: nowrap;
+      background: #fff; padding-right: 2px;
       font-size: 14px; font-variant-numeric: tabular-nums;
     }
     .score-ticks { grid-column: 2; height: 21px; margin-top: 6px; position: relative; color: var(--muted); }
@@ -178,6 +200,9 @@
     }
     .cost-point[data-frontier] { border: 2.5px solid var(--cost-frontier); }
     .cost-point img { width: 24px; height: 24px; pointer-events: none; }
+    .cost-model-swatch {
+      width: 13px; height: 13px; border-radius: 50%; background: var(--series-color); pointer-events: none;
+    }
     .cost-point[aria-pressed="true"] { outline: 2px solid var(--cost-ink); outline-offset: 3px; }
     .cost-label {
       position: absolute; display: grid; gap: 3px; pointer-events: none; width: max-content;
@@ -198,9 +223,11 @@
     .cost-plot.is-compact .cost-label .compact-name { display: block; font-size: 11px; }
     .cost-plot.is-compact .cost-point { width: 21px; height: 21px; }
     .cost-plot.is-compact .cost-point img { width: 12px; height: 12px; }
+    .cost-plot.is-compact .cost-model-swatch { width: 8px; height: 8px; }
     .case-speedups header { margin: 0 0 16px; }
     .case-speedups header p { margin-top: 8px; }
-    #rbfe-speedups { --case-chart-width: 720px; }
+    #case-speedups { --case-chart-width: 1290px; }
+    #rbfe-speedups { --case-chart-width: 880px; }
     .case-models { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
     .case-models button {
       display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 5px 9px;
@@ -213,16 +240,55 @@
       border-radius: 2px; background: var(--case-high);
     }
     .case-models button[aria-pressed="false"] .case-swatch { background: transparent; }
-    .case-models button, .case-bar {
+    .case-models button, .case-bar, .mfu-chart tbody tr {
       --case-low: color-mix(in srgb, var(--series-color) 23%, white);
       --case-high: color-mix(in srgb, var(--series-color) 66%, white);
     }
     .case-speedups [data-model="codex-sol"] { --case-low: #9b9b9b; --case-high: #535353; }
+    #private-md-mfu figure { background: transparent; border: 0; border-radius: 0; }
+    #private-md-mfu figcaption { margin-top: 12px; }
+    .mfu-chart {
+      --mfu-value-width: 4.35em;
+      width: 100%; table-layout: fixed; border-collapse: collapse;
+      text-align: left; font-size: 13px; font-variant-numeric: tabular-nums;
+    }
+    .mfu-chart thead th:first-child { width: 27%; }
+    .mfu-chart thead th { padding: 0 10px 10px 0; line-height: 1.25; }
+    .mfu-chart thead th:not(:first-child) { padding-left: 6px; }
+    .mfu-chart tbody th { padding: 0 8px 0 0; font-weight: 550; overflow-wrap: anywhere; }
+    .mfu-chart td { padding: 0 0 0 6px; }
+    .mfu-track {
+      display: grid; grid-template-columns: minmax(0, 1fr) var(--mfu-value-width);
+      align-items: center; height: 38px;
+    }
+    .mfu-plot {
+      display: flex; align-items: center; height: 100%; border-left: 1px solid var(--border);
+      background: repeating-linear-gradient(to right, transparent 0 calc(20% - 1px), var(--border) calc(20% - 1px) 20%);
+    }
+    .mfu-bar { height: 54%; border-radius: 0 3px 3px 0; background: linear-gradient(to right, var(--case-low), var(--case-high)); }
+    .mfu-value { padding-left: 6px; }
+    .mfu-ticks { position: relative; height: 18px; margin: 5px var(--mfu-value-width) 0 0; color: var(--muted); }
+    .mfu-ticks span { position: absolute; transform: translateX(-50%); font-size: 10px; }
+    .mfu-chart [data-model="stock"] { --case-low: #c3cdd4; --case-high: #8a9aa9; }
+    @media (max-width: 610px) {
+      .mfu-chart { --mfu-value-width: 4.5em; font-size: 11px; }
+      .mfu-chart thead th:first-child { width: 33%; }
+      .mfu-track { height: 36px; }
+      .mfu-value { padding-left: 4px; }
+      .mfu-ticks span:not(:first-child, :last-child) { display: none; }
+    }
     .case-chart-shell { position: relative; }
     .case-scroll { overflow-x: auto; }
+    #case-speedups { --case-chart-width: 1320px; }
     .case-chart { min-width: var(--case-chart-width, 1080px); padding: 10px 12px 12px 53px; }
     .case-plot { position: relative; height: clamp(320px, 47vh, 445px); border-bottom: 1px solid #c9d3d7; }
     .case-guides, .case-groups { position: absolute; inset: 0; }
+    .expert-reference-legend {
+      display: flex; flex-wrap: wrap; gap: 7px 18px; list-style: none;
+      padding: 0; margin: 10px 0; color: var(--muted); font-size: 12px;
+    }
+    .expert-reference-legend li { display: flex; align-items: center; gap: 7px; }
+    .expert-reference-swatch { width: 23px; flex: none; border-top: 2px dashed var(--reference-color); }
     .case-guide { position: absolute; width: 100%; border-top: 1px dashed #dbe3e7; }
     .case-guide:first-child { border-color: transparent; }
     .case-guide span {
@@ -230,7 +296,7 @@
       color: var(--muted); font-size: 11px; white-space: nowrap;
     }
     .case-groups, .case-labels { display: grid; grid-template-columns: repeat(var(--case-count, 6), minmax(0, 1fr)); }
-    .case-group { display: flex; align-items: end; justify-content: center; gap: 4px; padding: 0 7%; }
+    .case-group { position: relative; display: flex; align-items: end; justify-content: center; gap: 4px; padding: 0 7%; }
     .case-bar {
       position: relative; display: block; flex: 1 1 0; max-width: 30px; min-width: 0;
       height: var(--bar-height); padding: 0; border: 0; border-radius: 3px 3px 0 0;
@@ -554,11 +620,11 @@
           <a class="traces-link" href="#optimization-trajectories">Explore traces <span aria-hidden="true">↓</span></a>
         </div>
         <dl class="hero-facts" aria-label="Evaluation summary">
-          <div><dt>Models evaluated</dt><dd>6</dd></div>
-          <div><dt>Time budget per agent</dt><dd>8 <span class="fact-unit">hours</span></dd></div>
+          <div><dt>Models evaluated</dt><dd>8</dd></div>
+          <div><dt>Initial agent budget</dt><dd>8 <span class="fact-unit">hours</span></dd></div>
           <div class="fact-primary">
-            <dt>Peak Public speedup <span class="fact-model">Claude Opus 5.5</span></dt>
-            <dd>2.663×</dd>
+            <dt>Best Private MD speedup <span class="fact-model" id="hero-private-model">Gemini 4 Neon · 20h</span></dt>
+            <dd id="hero-private-speedup">3×</dd>
           </div>
         </dl>
       </header>
@@ -607,9 +673,9 @@
               <dl class="task-elements">
                 <div><dt lang="en">Instruction</dt><dd data-copy="instructions"><span lang="en">No skill, just a prompt.</span> 给出优化目标、允许修改的范围，以及可选的优化方法。</dd></div>
                 <div><dt lang="en">Environment</dt><dd data-copy="environment">提供一个独立的 Docker 沙箱容器，内含原版 <span class="work-citation">OpenMM 8.4.0<sup class="cite"><a href="#ref-openmm">[13]</a></sup></span> 源码、构建工具和公开测试入口。</dd></div>
-                <div><dt lang="en">Tests</dt><dd data-copy="tests">优化阶段开放 DHFR、BACE 和 Water 100K 三个算例。Profile、正确性校验、单算例计时和完整 Public 评测各有独立入口，普通源码改动使用增量编译，以缩短反馈周期。优化结束后，独立验证器重新构建最终源码，在参考 <span class="work-citation">NVIDIA cuPotential<sup class="cite"><a href="#ref-cupotential">[1]</a></sup></span> 基准的六个 MD 算例上校验并计时。验证器先用相同输入比对能量、力和受控积分结果。正确性检查通过后，每个算例预热 500 步、计时 3,000 步，基线和候选交替计时，各取 5 次有效测量的中位数。</dd></div>
+                <div><dt lang="en">Tests</dt><dd data-copy="tests">优化阶段开放部分 Public 算例。Profile、正确性校验、单算例计时和完整 Public 评测各有独立入口，普通源码改动使用增量编译，以缩短反馈周期。优化结束后，独立验证器重新构建最终源码，在参考 <span class="work-citation">NVIDIA cuPotential<sup class="cite"><a href="#ref-cupotential">[1]</a></sup></span> 基准的六个 MD 算例上校验并计时。验证器先用相同输入比对能量、力和受控积分结果。正确性检查通过后，每个算例预热 500 步、计时 3,000 步，基线和候选交替计时，各取 5 次有效测量的中位数。</dd></div>
                 <div><dt lang="en">Resources</dt><dd data-copy="resources">每次评测使用一张 GPU。</dd></div>
-                <div><dt lang="en">Time Budget</dt><dd data-copy="timeBudget">每个 Agent 有 8 小时完成优化。</dd></div>
+                <div><dt lang="en">Time Budget</dt><dd data-copy="timeBudget">原始评测给每个 Agent 8 小时优化时间。</dd></div>
               </dl>
             </div>
             <h3 class="blog-subhead" id="run-task" lang="en">Run the OpenMM Task from Harbor Hub</h3>
@@ -636,14 +702,21 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
             <section class="leaderboard-figure" id="harbor-scores" lang="en" aria-labelledby="harbor-scores-title">
               <h3 id="harbor-scores-title" class="blog-subhead">Overall Score</h3>
               <div class="prose" lang="zh-CN">
-                <p data-copy="leaderboardSummary"><span lang="en">Task winner</span> · Claude 断层领先。GPT 表现不如预期（<em lang="en">suspected nerf</em>，待验证）。</p>
+                <p data-copy="leaderboardSummary"><strong>一张 RTX 5090、20 小时、200 美元。Gemini 4 Neon 把 OpenMM 跑到了接近 NVIDIA 专家优化版的速度！</strong> 在六项 Private MD 测试的计时对比中，Gemini 从 8 小时的 2.73× 提升到 20 小时的 <strong>2.99×</strong>，与同样沿用 OpenMM 原有 Ewald 静电分裂的 cuPotential 版本（<strong>3.00×</strong>）几乎持平。</p>
               </div>
-              <figure aria-describedby="score-formula">
-                <ul class="score-bars" id="score-bars" aria-label="Model scores on the same-run baseline"></ul>
+              <figure aria-describedby="score-formula expert-overall-method expert-prolate-method">
+                <div class="score-plot">
+                  <ul class="score-bars" id="score-bars" aria-label="Model scores against a shared 12.40-second baseline"></ul>
+                  <div class="score-reference-layer" aria-hidden="true">
+                    <div class="score-reference-track" id="score-reference-lines"></div>
+                  </div>
+                </div>
                 <div class="score-axis" aria-hidden="true"><div class="score-ticks" id="score-ticks"></div></div>
+                <ul class="expert-reference-legend" id="score-reference-legend" aria-label="Expert-optimized NVIDIA cuPotential timing references"></ul>
+                <p class="analysis-note" id="expert-overall-method" data-copy="expertOverallMethod">虚线是 NVIDIA 专家优化的 cuPotential v0.3.5 在 RTX 5090 上的计时参考。未启用 Prolate 时，6 个体系中有 5 个通过准确性检查，Water 100K 因最大力分量误差超限未通过。启用 Prolate 时，6 个体系的准确性检查均未通过。</p>
+                <p class="analysis-note" id="expert-prolate-method" data-copy="expertProlateMethod"><strong>Prolate</strong> 是 NVIDIA 在 cuPotential 中引入的 C2 Prolate 分裂方法，重新划分周期静电作用的短程和长程部分。cuPotential 无 Prolate 版使用原版 Ewald 分裂。参评模型沿用 OpenMM 原有的 PME/Ewald 静电分裂，并优化其实现。</p>
                 <figcaption class="prose score-explanation" id="score-formula" lang="zh-CN">
-                  <p data-copy="scoreMethod">Overall Score 衡量优化后的 OpenMM 在六个 Private 测试体系上节省的总用时比例。对每个体系分别取原版与优化版的计时中位数，再将各自的六个中位数相加。分数为 1 − 优化版总用时 ÷ 原版总用时，最低记为 0。</p>
-                  <p data-copy="scoreExample">例如，Opus 的 0.5247 表示总用时比原版减少约 52.47%。用原版总用时除以优化版总用时，得到 2.104× 的整体加速比。将鼠标移到柱子上可查看各模型的加速比。</p>
+                  <p data-copy="scoreMethod">Overall Score 为 1 − 优化总用时 ÷ 基线总用时，最低记为 0，优化总用时趋近于 0 时，分数趋近于 1，整体加速比在理论上没有上限。</p>
                 </figcaption>
               </figure>
             </section>
@@ -654,12 +727,13 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
               </header>
               <figure aria-describedby="cost-caption">
                 <div class="cost-plot" id="cost-plot">
-                  <canvas id="cost-chart" role="img" aria-label="Harbor score versus API cost on a logarithmic scale. Model markers provide the underlying values."></canvas>
+                  <canvas id="cost-chart" role="img" aria-label="Overall score versus API cost on a logarithmic scale. Model markers provide the underlying values."></canvas>
                   <div id="cost-points"></div>
                 </div>
+                <p class="analysis-note" data-copy="costRunScope">成本图采用原始 8 小时运行的得分和 API 成本。</p>
                 <figcaption class="cost-caption" id="cost-caption">
                   <strong>Pareto frontier</strong>
-                  <span>Each highlighted model earns a higher score than every cheaper model.</span>
+                  <span>Each highlighted model has a higher score than every cheaper model shown. Dashed guides extend the frontier to the chart corners.</span>
                 </figcaption>
               </figure>
               <p class="cost-detail" id="cost-detail" aria-live="polite" hidden></p>
@@ -697,13 +771,34 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
               </div>
             </section>
 
+            <section class="case-speedups leaderboard-figure" id="private-md-mfu" lang="en" aria-labelledby="private-md-mfu-title">
+              <header>
+                <h3 id="private-md-mfu-title" class="blog-subhead">MFU on Private Test Systems</h3>
+                <p>Six systems · NPT · Mixed precision · RTX 5090</p>
+              </header>
+              <figure>
+                <table class="mfu-chart" aria-labelledby="private-md-mfu-title" aria-describedby="private-md-mfu-method">
+                  <thead><tr><th scope="col">Model</th><th scope="col">Stock-equivalent MFU</th><th scope="col">True FP32 MFU</th></tr></thead>
+                  <tbody id="private-md-mfu-rows"></tbody>
+                  <tfoot aria-hidden="true"><tr><td></td><td><div class="mfu-ticks"></div></td><td><div class="mfu-ticks"></div></td></tr></tfoot>
+                </table>
+                <figcaption class="analysis-note" id="private-md-mfu-method">Stock-equivalent MFU uses the FP32 and FP64 work of stock OpenMM. True FP32 MFU uses each version’s executed FP32 work. Both divide by the sum of six per-system median runtimes and the RTX 5090 FP32 peak of 104.88 TFLOP/s. Instruction counts sampled over 50 integration steps are extrapolated to the 3,000-step timed run, with one final energy evaluation.</figcaption>
+              </figure>
+              <div class="prose" lang="zh-CN">
+                <ul class="analysis-points">
+                  <li data-copy="mfuFindingOpus"><strong>Claude Opus 5.5 的 FP32 吞吐最高。</strong> True FP32 MFU 达到 16.00%，实际执行的 FP32 运算量比原版<strong>多约 13%</strong>。它加宽了邻居表缓冲区，让同一份邻居表能用更久。采样中，短程非键力的 FP32 运算增加约 36%，邻居搜索的 FP32 运算减少约 46%。</li>
+                  <li data-copy="mfuFindingGemini"><strong>Gemini 4 Neon 的 8h 和 20h 版本完成同一套测试的速度比 Opus 快 31%–43%。</strong> 两版的 True FP32 MFU 分别为 12.26% 和 14.88%，低于 Opus，约是原版（6.86%）的两倍。同时，两版比原版<strong>少执行约 27%–34% 的 FP32 运算</strong>。</li>
+                </ul>
+              </div>
+            </section>
+
             <section class="case-speedups leaderboard-figure" id="rbfe-speedups" lang="en" aria-labelledby="rbfe-case-speedup-title">
               <header>
                 <h3 id="rbfe-case-speedup-title" class="blog-subhead">Speedup by RBFE Test System</h3>
                 <p>Complex + solvent cumulative time · Mixed precision · 11 replicas per leg · RTX 5090</p>
               </header>
               <div class="prose" lang="zh-CN">
-                <p data-copy="rbfeScope">此外，我们评估了 Agent 优化后的 OpenMM 对 <span class="work-citation">OpenFE<sup class="cite"><a href="#ref-openfe">[12]</a></sup></span> 相对结合自由能（RBFE）计算中生产采样阶段的加速效果。测试分别运行复合物腿和溶剂腿，采用哈密顿量副本交换（HREX），包含 11 个 λ 状态和 11 个副本，同样预热 500 步、计时 3,000 步。总用时包括 MD 积分、副本交换尝试、跨状态约化势计算，以及计时期间实际发生的写盘开销。</p>
+                <p data-copy="rbfeScope">此外，我们评估了 Agent 优化后的 OpenMM 对 <span class="work-citation">OpenFE<sup class="cite"><a href="#ref-openfe">[12]</a></sup></span> 相对结合自由能（RBFE）计算中生产采样阶段的加速效果。测试分别运行复合物腿和溶剂腿，采用哈密顿量副本交换（HREX），包含 11 个 λ 状态和 11 个副本，同样预热 500 步、计时 3,000 步。总用时包括 MD 积分、副本交换尝试、跨状态约化势计算，以及计时期间实际发生的写盘开销。分子动力学优化能为 RBFEP 测试带来多少收益，取决于优化路径是否在 FEP 中也被触发，以及它占总用时的比例。</p>
               </div>
               <div class="case-models" id="rbfe-case-models" role="group" aria-label="Models shown in the chart"></div>
               <div class="case-chart-shell" id="rbfe-case-chart-shell">
@@ -741,14 +836,14 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
             <section id="comparison" aria-labelledby="watch-a-run">
               <h3 class="blog-subhead" id="watch-a-run" lang="en">Watch a run</h3>
               <div class="prose">
-                <p data-copy="traceIntro">六个模型共完成 329 次有效的完整 Public 评测。时间从各模型启动算起，阶梯线显示截至该时刻的最佳加速比。<span lang="en">We have open-sourced all the traces from the runs.</span> 点击曲线可打开对应模型的完整轨迹，通过图例可筛选模型。</p>
+                <p data-copy="traceIntro">八个模型共完成 384 次有效的完整 Public 评测。时间从各模型启动算起，阶梯线显示截至该时刻的最佳加速比。点击曲线可查看对应记录，用图例筛选模型。Gemini 4 Neon 的轨迹还包含启动指令、模型消息和工具调用。GPT‑6 Astra 的轨迹提供 Public 评测与原生日志入口。</p>
               </div>
               <figure aria-labelledby="metric" lang="en">
                 <p class="axis-title" id="metric">Public speedup (×)</p>
                 <div class="plot" id="plot">
                   <canvas id="chart" tabindex="0" aria-label="Public speedup trajectories by model over eight hours"
                     aria-describedby="chart-keys">The legend lists each model's best speedup and number of valid runs.</canvas>
-                  <p class="sr-only" id="chart-keys">Use the left and right arrow keys to browse time and the up and down arrow keys to select a model. Press Enter to open the full trajectory or Escape to clear the readout.</p>
+                  <p class="sr-only" id="chart-keys">Use the left and right arrow keys to browse time and the up and down arrow keys to select a model. Press Enter to open the run records or Escape to clear the readout.</p>
                   <div class="tooltip number" id="tooltip" hidden aria-hidden="true"></div>
                   <div class="sr-only" role="status" id="readout"></div>
                 </div>
@@ -756,17 +851,48 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
               </figure>
               <div class="prose trajectory-findings">
                 <ul class="analysis-points">
-                  <li data-copy="traceFindingPeak">Opus 在前两小时达到 1.663×，已超过其余五个模型在 8 小时内的单次峰值。</li>
-                  <li data-copy="traceFindingLater">其余五个模型的最佳成绩在后半程整体提升有限。使用 Claude Code 的 Opus 在最后一小时仍有新改动通过全测，延长运行时间后或许还能继续提速。</li>
-                  <li data-copy="traceFindingHypothesis">一个值得在相同预算下验证的假设是，Claude Opus 5.5 搭配通用编码 Agent，在这类任务上的表现可能达到或超过其他模型搭配专用 harness 的表现。专用 harness 可以包含为任务精心调试的提示词、定制 skill 或多 Agent 编排。</li>
+                  <li data-copy="traceFindingPeak">Gemini 4 Neon 在前两小时达到 2.15×，是八条运行中第一个超过 2.00× 的模型。Claude Opus 5.5 同期达到 1.66×。</li>
+                  <li data-copy="traceFindingLater">首批六个模型中，Claude Opus 5.5 之外的五个模型在后半程整体提升有限。Gemini 4 Neon 与 Claude Opus 5.5 则继续提速，分别在第 6.53 小时和第 7.65 小时达到 2.95× 和 2.66×。延长运行时间后，两者或许还能继续提速。</li>
+                  <li data-copy="traceFindingHypothesis">一个值得在相同预算下验证的假设是，在这类任务上，Gemini 4 Neon 或 Claude Opus 5.5 搭配通用编码 Agent，可能追平或超过搭配专用 harness 的其他模型。专用 harness 可包含为任务调试的提示词、定制 skill 或多 Agent 编排。</li>
                 </ul>
               </div>
             </section>
 
-            <section class="analysis-part" id="opus-panel" lang="en" aria-labelledby="opus-milestones">
+            <section class="analysis-part milestone-panel" id="gemini-panel" lang="en" aria-labelledby="gemini-milestones">
+              <h3 class="blog-subhead" id="gemini-milestones">How Gemini 4 Neon Optimized OpenMM</h3>
+              <div class="prose" lang="zh-CN">
+                <p data-copy="geminiSteps">Gemini 4 Neon 先把原子重排和恒压器的坐标处理移到 GPU，减少 CPU 与 GPU 之间的数据往返。随后，它从一轮变慢的组合实验中单独保留了短程非键力的 8×4 寄存器分块，再用共享内存分块处理 PME 网格。盒参数留在设备端后，同一个 CUDA Graph 可以覆盖两次恒压器尝试之间最多 24 步。最后，它调整非键力的线程块、邻居搜索和 PME 分箱，在第 6.53 小时达到 2.95× 的 Public 峰值。</p>
+              </div>
+              <figure aria-describedby="gemini-caption">
+                <div class="plot" id="gemini-plot">
+                  <canvas id="gemini-chart" tabindex="0" aria-label="Best Public speedup for Gemini 4 Neon over eight hours" aria-describedby="gemini-caption"></canvas>
+                  <div id="gemini-pins"></div>
+                  <div class="hover" id="gemini-hover" hidden aria-hidden="true">
+                    <strong></strong><span></span>
+                    <div class="trajectory-hint" hidden>Click to view the full trajectory</div>
+                  </div>
+                </div>
+                <figcaption id="gemini-caption" data-copy="geminiMilestoneCaption">阶梯线显示截至该时刻的最高 Public 加速比。选择编号可查看该版本与同轮原版的用时。点击曲线或在图上按 Enter 可打开完整轨迹。</figcaption>
+              </figure>
+              <section class="details" id="gemini-details" aria-labelledby="gemini-experiment-title" hidden>
+                <div class="details-top">
+                  <h4 id="gemini-experiment-title"></h4>
+                  <div class="nav">
+                    <button type="button" id="gemini-previous">Previous</button>
+                    <button type="button" id="gemini-next">Next</button>
+                  </div>
+                </div>
+                <div aria-live="polite">
+                  <p class="metrics" id="gemini-metrics"></p>
+                  <p id="gemini-description"></p>
+                </div>
+              </section>
+            </section>
+
+            <section class="analysis-part milestone-panel" id="opus-panel" lang="en" aria-labelledby="opus-milestones">
               <h3 class="blog-subhead" id="opus-milestones">How Claude Opus 5.5 Optimized OpenMM</h3>
               <div class="prose" lang="zh-CN">
-                <p data-copy="opusSteps">Claude 先省掉不必要的计算和等待，再降低原子数据在内存中重新排序的频率，随后把符合条件的排序交给 GPU。接着，它把没装满的计算批次合在一起，减少半空批次带来的额外工作。最后，它把稍远一些的原子也纳入邻居名单，让原子移动后还能继续用同一份名单，减少重建次数。</p>
+                <p data-copy="opusSteps">Claude Opus 5.5 先省掉不必要的计算和等待，再降低原子数据在内存中重新排序的频率，随后把符合条件的排序交给 GPU。接着，它把没装满的计算批次合在一起，减少半空批次带来的额外工作。最后，它把稍远一些的原子也纳入邻居名单，让原子移动后还能继续用同一份名单，减少重建次数。</p>
               </div>
               <figure aria-describedby="opus-caption">
                 <div class="plot" id="opus-plot">
@@ -798,16 +924,20 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
           <section class="article-chapter" id="analysis" aria-labelledby="analysis-title">
             <h2 class="chapter-title" id="analysis-title" lang="en">Look inside the optimization process</h2>
             <section aria-labelledby="analysis-opus-advantage-title">
-              <h3 class="analysis-subhead" id="analysis-opus-advantage-title" lang="en">1. Why Claude Opus 5.5 Led</h3>
+              <h3 class="analysis-subhead" id="analysis-opus-advantage-title" lang="en">1. How Gemini 4 Neon and Claude Opus 5.5 Combined Optimizations</h3>
               <div class="prose">
-                <p data-copy="whyOpus">模型差距首先来自能否发现关键方向，并把验证过的改动一轮轮叠加起来。Opus 5.5 的优势在于跨层协同设计。它用 Profile 和全套测试追踪局部改动对下游工作量与整步耗时的影响，再联合调整数据布局、kernel 并行和执行调度。最典型的例子是邻居表优化，增加 warp 让搜索更快，却产生了更多未填满的 tile，给下游非键力计算增加了工作。它用测量找到了这笔代价，先合并尾部 tile，再增加并行度，最终缩短了整套 Public 用时。</p>
+                <p data-copy="sharedOptimizationAdvantage">模型差距首先来自能否发现关键方向。Gemini 4 Neon 和 Claude Opus 5.5 的共同优势在于跨层协同设计。它们用局部测量和全套评测筛选有效改动、摸清改动之间的依赖，再逐轮组合，把局部收益转化为整体提速。</p>
               </div>
+              <ul class="prose analysis-points">
+                <li data-copy="geminiOptimizationExample"><strong>Gemini 4 Neon</strong> 用单算例和全套评测逐步筛选改动，把有收益的部分叠加到已验证的版本上。它先单独测试短程非键力的 8×4 寄存器分块。随后将分块与新的邻居搜索和 PME 电荷扩散方案合在一起，全套候选用时反而升高。Gemini 4 Neon 保留寄存器分块，撤掉拖慢全套的改动，再叠加共享内存分块 PME 和 24 步 CUDA Graph 等优化，最终达到 <strong>2.95× 的 Public 峰值</strong>。</li>
+                <li data-copy="opusOptimizationExample"><strong>Claude Opus 5.5</strong> 用 Profile 和全套评测跟踪局部改动对下游工作量的影响，再据此安排优化顺序。以邻居表为例，增加 warp 加快了搜索，却留下更多未填满的 tile，增加了下游非键力计算的工作量。Claude Opus 5.5 测出这笔开销后，先合并尾部 tile，再提高搜索并行度，最终缩短了整套 Public 用时。</li>
+              </ul>
             </section>
 
             <section aria-labelledby="analysis-model-limitations-title">
-              <h3 class="analysis-subhead" id="analysis-model-limitations-title" lang="en">2. Where the Other Five Models Got Stuck</h3>
+              <h3 class="analysis-subhead" id="analysis-model-limitations-title" lang="en">2. Where the Agents Got Stuck</h3>
               <ul class="prose analysis-points">
-                <li data-copy="limitsSol">GPT‑6.2 Sol 分工和自审强，验证细致，但是容易在同一路径附近试多轮，陷入局部最优解，大量分支停在预检或单案例阶段。</li>
+                <li data-copy="limitsSol">GPT‑6 Astra 和 GPT‑6.2 Sol 分工和自审强，验证细致，但是容易在同一路径附近试多轮，陷入局部最优解，大量分支停在预检或单案例阶段。</li>
                 <li data-copy="limitsGlm">GLM‑5.3 能集中攻克复杂改动，取得阶段性成果后容易过早转入复测，后四小时 53 次成功全测中有 50 次是复测，继续寻找下一个提速方向的预算很少。</li>
                 <li data-copy="limitsDeepSeek">DeepSeek V4.1 Flash 试错快、淘汰也快，90 次成功全套覆盖 58 个源码版本，搜索主要集中在现有实现和参数空间，较大的结构性改动往往停留在方案阶段，没有真正实施。</li>
                 <li data-copy="limitsKimi">Kimi K3 善于深挖难题并追到执行层面，但单一方向的排错容易占用过多预算，第 6–7 小时跑了 10 次测试，其中 2 次通过，留给其他候选和全套验证的时间偏少。</li>
@@ -817,43 +947,34 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
 
             <section aria-labelledby="analysis-correlation-title">
               <h3 class="analysis-subhead" id="analysis-correlation-title" lang="en">3. What Influenced the Scores?</h3>
-              <p class="analysis-note" data-copy="correlationMetric">这里以各模型参考版本的全套 Public 加速比中位数衡量成绩。</p>
               <ul class="prose analysis-points">
                 <li data-copy="correlationTests">测试越多不代表结果越好（测试次数与成绩的 Spearman 秩相关系数仅为 0.14）。</li>
                 <li data-copy="correlationCalls">工具调用越多不代表结果越好（工具调用次数与成绩的 Spearman 秩相关系数仅为 −0.03）。</li>
                 <li data-copy="correlationPatch">改动更为深入的模型结果更好（补丁规模与成绩的 Spearman 秩相关系数为 0.94）。</li>
+                <li data-copy="correlationProfile"><strong>Profile 请求数与成绩呈较强正相关</strong>（Profile 请求次数与成绩的 Spearman 秩相关系数为 0.8）。</li>
               </ul>
             </section>
 
-            <section aria-labelledby="analysis-division-title">
-              <h3 class="analysis-subhead" id="analysis-division-title" lang="en">4. Agent Orchestration Preferences</h3>
-              <div class="prose">
-                <p data-copy="orchestration">不同 harness 的分工方式也有差异。使用中观察到，Codex CLI 和 DeepSeek Harness 更倾向于自动创建子 Agent，Claude Code 通常由单一主 Agent 推进。本轮评测中，只有 Sol 在 Codex CLI 上的运行记录了子 Agent 分派。但 Agent 越多并不意味着结果越好，增加子 Agent 会带来额外的 API 开销，也对上下文同步和管理提出更高要求。</p>
-              </div>
-            </section>
-
             <section aria-labelledby="analysis-change-preference-title">
-              <h3 class="analysis-subhead" id="analysis-change-preference-title" lang="en">5. Code Change Preferences</h3>
-              <div class="prose">
-                <p data-copy="tuningOverview">Opus 的纯调参尝试占 12/41（29%），GLM 为 6/27（22%）。Kimi 和 Sol 分别为 4/25（16%）和 17/174（10%），较多尝试涉及 Graph、邻居表或积分路径的新实现。</p>
-              </div>
+              <h3 class="analysis-subhead" id="analysis-change-preference-title" lang="en">4. Code Change Preferences</h3>
               <figure id="analysis-techniques-chart" class="framework-figure analysis-figure" lang="en">
                 <img src="openmm-8h-analysis/04-techniques-en.png" alt="Optimization attempts by model and technique, including neighbor lists, PME, memory operations, CUDA Graphs, and kernel fusion." width="1960" height="703" loading="lazy">
               </figure>
               <ul class="prose analysis-points">
                 <li data-copy="tuningNeighbors">邻居表与原子重排是共同的主战场。</li>
-                <li data-copy="tuningBreadth">Sol 搜得最广，Opus 更善于把几类改动接起来。</li>
+                <li data-copy="tuningBreadth">GPT‑6.2 Sol 搜得最广，Gemini 4 Neon 和 Claude Opus 5.5 更善于把几类改动接起来。</li>
                 <li data-copy="tuningAttempts">次数多也可能意味着这条路难以跑通。</li>
-                <li data-copy="tuningShares">358 个非空编号补丁都改了 C++、CUDA 或头文件。按实验主要目的保守估算，DeepSeek 和 MiniMax 的纯调参尝试占比最高，分别为 31/62（50%）和 14/29（48%），常调邻居表 padding、排序频率和 block size。</li>
+                <li data-copy="tuningShares">按实验主要目的保守估算，DeepSeek V4.1 Flash 和 MiniMax M3.1 Flash 的纯调参占比最高，分别为 31/62（50%）和 14/29（48%），常调邻居表 padding、排序频率和 block size。Gemini 4 Neon 为 4/41（约 10%），GPT‑6 Astra 为 20/80（25%），Claude Opus 5.5 为 12/41（29%），GLM‑5.3 为 6/27（22%），主要调整 kernel 启动配置、阈值、PME 分块尺寸和循环展开设置。</li>
+                <li data-copy="tuningPatchCount">八个模型共有 479 个非空编号优化补丁，均涉及 C++、CUDA 或头文件。</li>
               </ul>
             </section>
 
             <section aria-labelledby="analysis-test-preference-title">
-              <h3 class="analysis-subhead" id="analysis-test-preference-title" lang="en">6. Testing Preferences</h3>
+              <h3 class="analysis-subhead" id="analysis-test-preference-title" lang="en">5. Testing Preferences</h3>
               <ul class="prose analysis-points">
-                <li data-copy="testingSol">Sol 测试次数最多，用低开销检查筛选候选，77% 的测试只验正确性或只测一个案例。</li>
-                <li data-copy="testingFullSuite">DeepSeek、MiniMax、GLM 和 Opus 的测试请求主要是全套 Public 评测。</li>
-                <li data-copy="testingLate">GLM 后期的测试多用于复核已有结果，Kimi 后期的测试多用于定位故障。</li>
+                <li data-copy="testingSol">GPT‑6.2 Sol 测试请求最多（181 次），采用分级测试，77% 为仅正确性或单案例计时。GPT‑6 Astra 也用分级筛选，156 次中有 131 次属于这两类。</li>
+                <li data-copy="testingFullSuite">Gemini 4 Neon、DeepSeek V4.1 Flash、MiniMax M3.1 Flash、GLM‑5.3 和 Claude Opus 5.5 以全套评测为主。</li>
+                <li data-copy="testingLate">GLM‑5.3 后期的测试多用于复核已有结果，Kimi K3 后期的测试多用于定位故障。</li>
               </ul>
               <div class="analysis-table-wrap" tabindex="0" role="region" lang="en" aria-label="Test, profiling, and full-suite results by model">
                 <table class="analysis-table">
@@ -862,35 +983,37 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
                     <tr><th scope="col">Agent</th><th scope="col">Tests</th><th scope="col">Profile</th><th scope="col">Incorrect</th><th scope="col">Correct<br>&lt;1.25×</th><th scope="col">Correct<br>≥1.25×</th></tr>
                   </thead>
                   <tbody>
-                    <tr><th scope="row">Opus</th><td>62</td><td>67</td><td>0</td><td>6</td><td>42</td></tr>
-                    <tr><th scope="row">Sol</th><td>181</td><td>96</td><td>0</td><td>11</td><td>30</td></tr>
-                    <tr><th scope="row">GLM</th><td>100</td><td>8</td><td>8</td><td>16</td><td>60</td></tr>
-                    <tr><th scope="row">DeepSeek</th><td>98</td><td>9</td><td>3</td><td>43</td><td>47</td></tr>
-                    <tr><th scope="row">Kimi</th><td>45</td><td>10</td><td>4</td><td>18</td><td>5</td></tr>
-                    <tr><th scope="row">MiniMax</th><td>79</td><td>9</td><td>6</td><td>51</td><td>0</td></tr>
+                    <tr><th scope="row">Gemini 4 Neon</th><td>47</td><td>29</td><td>3</td><td>2</td><td>28</td></tr>
+                    <tr><th scope="row">Claude Opus 5.5</th><td>62</td><td>67</td><td>0</td><td>6</td><td>42</td></tr>
+                    <tr><th scope="row">GPT‑6 Astra</th><td>156</td><td>69</td><td>0</td><td>12</td><td>13</td></tr>
+                    <tr><th scope="row">GPT‑6.2 Sol</th><td>181</td><td>96</td><td>0</td><td>11</td><td>30</td></tr>
+                    <tr><th scope="row">Kimi K3</th><td>45</td><td>10</td><td>4</td><td>18</td><td>5</td></tr>
+                    <tr><th scope="row">DeepSeek V4.1 Flash</th><td>98</td><td>9</td><td>3</td><td>43</td><td>47</td></tr>
+                    <tr><th scope="row">GLM‑5.3</th><td>100</td><td>8</td><td>8</td><td>16</td><td>60</td></tr>
+                    <tr><th scope="row">MiniMax M3.1 Flash</th><td>79</td><td>9</td><td>6</td><td>51</td><td>0</td></tr>
                   </tbody>
                 </table>
               </div>
-              <p class="analysis-note" lang="en">Tests include full-suite, single-system, and correctness-only checks. Profile counts requests that returned a profiling summary. The last three columns count full-suite results. Incorrect includes candidate build, execution, or numerical validation failures.</p>
+              <p class="analysis-note" lang="en">Tests include full-suite, single-system, and correctness-only checks. Profile counts requests that returned a profiling summary. The last three columns count full-suite results. Incorrect includes candidate build, execution, or numerical validation failures. Infrastructure failures are excluded from the outcome columns.</p>
             </section>
 
             <section aria-labelledby="analysis-testing-title">
-              <h3 class="analysis-subhead" id="analysis-testing-title" lang="en">7. Tool Use Preferences</h3>
+              <h3 class="analysis-subhead" id="analysis-testing-title" lang="en">6. Tool Use Preferences</h3>
               <div class="prose">
-                <p data-copy="toolUse">六个 Agent 都把约一半调用用于阅读、检查环境和记录，每个含工具的响应批次通常只有一次调用。Opus 把评测、归档和监控打包进脚本，外层调用最少。Sol 通过多 Agent 并行探索，超过一半的调用来自三个子线程。Kimi 更常把读取和修改拆开，结构化 Edit 约占其调用的 21%。</p>
+                <p data-copy="toolUse">六个 Agent 都把约一半调用用于阅读、检查环境和记录，每个含工具的响应批次通常只有一次调用。Claude Opus 5.5 把评测、归档和监控打包进脚本，外层调用最少。GPT‑6.2 Sol 通过多 Agent 并行探索，超过一半的调用来自三个子线程。Kimi K3 更常把读取和修改拆开，结构化 Edit 约占其调用的 21%。</p>
               </div>
               <figure id="analysis-workflow-chart" class="framework-figure analysis-figure" lang="en">
                 <a href="openmm-8h-analysis/03-workflow-outcomes-en.png" aria-label="Open the full-size chart of tool calls and Public test results"><img src="openmm-8h-analysis/03-workflow-outcomes-en.png" alt="Tool calls by category and full Public test results by model." width="1960" height="1275" loading="lazy"></a>
-                <figcaption>Each call is classified by its primary purpose. Sol's totals include three subagents, and coordination calls are counted separately.</figcaption>
+                <figcaption>Tool events are classified by primary purpose. GPT‑6.2 Sol includes three subagents, Gemini 4 Neon counts Antigravity tool steps, and GPT‑6 Astra counts recorded command and file-change events.</figcaption>
               </figure>
             </section>
 
             <section aria-labelledby="analysis-long-horizon-title">
-              <h3 class="analysis-subhead" id="analysis-long-horizon-title" lang="en">8. Where Long Optimization Runs Get Stuck</h3>
+              <h3 class="analysis-subhead" id="analysis-long-horizon-title" lang="en">7. Where Long Optimization Runs Get Stuck</h3>
               <ul class="prose analysis-points">
-                <li data-copy="earlyCompletion">提前结束。智能体有时会在预算用完之前认为任务已经完成，从而结束当前轮次。为此，我为本次评测加入了自动续跑机制。如果还有时间且尚未达标，系统会恢复同一会话，提示智能体继续探索。</li>
-                <li data-copy="continuation">自动续跑集中在预算末段，部分续跑主要用于复测。五个模型共触发 240 次自动续跑，185 次（77%）发生在最后两小时。DeepSeek 续跑最频繁，共 136 次，其中 103 次在最后两小时。GLM 最早收到续跑指令，约在启动后 2 小时 7 分钟。它对 exp019 的同一份源码完成了 48 次全测，后半程新增候选很少。Opus 在启动后 6 小时 13 分钟才首次续跑，共触发 43 次。MiniMax 和 Kimi 分别续跑 11 次和 1 次。GPT‑6.2 Sol 在一次主会话内完成运行，续跑 0 次。</li>
-                <li data-copy="executionMismatch">编辑和执行可能脱节。GLM 的一次排序延迟改动未落到测试源码，DeepSeek 的若干 sort32 设置是空操作，Kimi 早期 Graph 通过检查却未执行回放。源码指纹与运行时路径都需要核实。</li>
+                <li data-copy="earlyCompletion">提前结束。智能体有时会在预算用完之前认为任务已经完成，从而结束当前轮次。加上 <code>/goal</code> 后有明显改进。</li>
+                <li data-copy="searchStagnation">有些模型陷入局部最优解，或者后半程压根不提出新候选。比如 GPT‑6.2 Sol 有一段搜索集中在同一路径，局部搜索停滞了很久。GLM‑5.3 判断当前版本已经达标，后四小时的 53 次成功全测中有 50 次用于复测已有候选。一个可验证的改进方案是让主 Agent 负责调度，维护跨轮次记忆，发现没收益及时更改方向。我们的假设是，这套机制对容易重复测试、较少主动换方向的 Agent 帮助更大，对已经会主动调整策略的 Agent 收益可能较小。</li>
+                <li data-copy="executionMismatch">编辑和执行可能脱节。GLM‑5.3 的一次排序延迟改动未落到测试源码，DeepSeek V4.1 Flash 的若干 <code>sort32</code> 设置是空操作，Kimi K3 早期 Graph 通过检查却未执行回放。源码指纹与运行时路径都需要核实。</li>
               </ul>
             </section>
 
@@ -946,6 +1069,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
       <select id="tx-kind" aria-label="记录类型" data-copy-aria="traceRecordType">
         <option value="all" data-copy="traceAllRecords">全部记录</option>
         <option value="message" data-copy="traceMessages">消息</option>
+        <option value="tool" data-copy="traceToolCalls">工具调用</option>
         <option value="edit" data-copy="traceCodeEdits">代码修改</option>
         <option value="test" data-copy="traceTests">测试</option>
         <option value="profile">Profile</option>
@@ -959,6 +1083,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
     </div>
     <div id="tx-scroll">
       <p class="tx-callout" id="tx-message" role="status" hidden></p>
+      <p class="tx-callout" id="tx-scope" hidden></p>
       <ol id="tx-timeline" class="tx-timeline" aria-label="按全套 Public 回传分组的原始轨迹" data-copy-aria="traceTimeline"></ol>
     </div>
     <footer class="tx-footer">
@@ -1032,19 +1157,27 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
     {"id":"claude-glm","name":"GLM‑5.3","color":"#727881","job":226,"started_at":"2026-11-24T18:47:54.651030Z","manifest":"formal-8h-226-20261125-024746","points":[[0.2764240438408322,1.0019892697326196],[0.6361975599659814,1.0386746274979695],[0.8133618972036574,1.0623977425717328],[1.2892004872030682,0.9687973561380957],[1.3554559666580623,1.0811531837255033],[1.4123138944307962,1.1226777009883415],[1.4605356435643302,1.118653361492611],[1.5089516088697645,1.1365196851231083],[1.6109896457857555,1.1640360114534871],[1.671406641403834,1.1996312967683178],[1.7244710283146965,1.1906603786224585],[1.7848830974764294,1.2202306934003984],[1.8346917352411483,1.2426654518647056],[1.8891353407833311,1.2022811728445713],[1.9354697957966063,1.227119063902133],[2.0388359930117925,1.2587742422737052],[2.093351106113858,1.2663128200668823],[2.4804095886150996,1.109759577405462],[3.50313127775987,1.278237635007839],[3.561400028069814,1.387949041427459],[3.6200720613532598,1.337234551100944],[3.9007272763384715,1.2813693301791682],[3.9704057166311477,1.3323087462909293],[4.074678449432056,1.3056852101528729],[4.504206565552288,1.3402571343485783],[4.563846584426032,1.3168578153423032],[4.621593189968003,1.3278095974004924],[4.747524063057369,1.3252192203764435],[4.801512080563439,1.3024619457110578],[4.853807345827421,1.3030535181355762],[4.935471028619342,1.3516870906459606],[5.078717040816943,1.3280894003403383],[5.154850696921349,1.330134776089798],[5.2275524857971405,1.2963256759421897],[5.312737034956614,1.3579655551957273],[5.38538822054863,1.3349140073976433],[5.461527908841769,1.309637809216197],[5.552883717219035,1.3210916917008313],[5.619142456915643,1.3030337483848626],[5.696071489983135,1.3068731674749547],[5.7696657733122505,1.2917719491290782],[5.837795183857282,1.3287949742982816],[5.903221968611081,1.316442839893995],[5.967646186086867,1.3019681097896674],[6.03509797056516,1.294848509593405],[6.091629808346431,1.3445476291928793],[6.151291453308529,1.2999680912630687],[6.219045900238885,1.3165283202680689],[6.283522430260976,1.3232842879899287],[6.3515838544236285,1.3120929135239234],[6.417823342747158,1.3660765575208325],[6.477003261645635,1.345006688998481],[6.540902810560333,1.3400174522584216],[6.616901494728195,1.3150231694343157],[6.67754472275575,1.3123238760509301],[6.734307057460149,1.3047835177218363],[6.793234971099429,1.2898983316049082],[6.85167549583647,1.3033474067166513],[6.910624539123641,1.309830318148733],[6.97205610692501,1.320370864094559],[7.025048011342684,1.3627860813579908],[7.078244574401114,1.3489372575174314],[7.140556886924638,1.3008792573844998],[7.1958385211229325,1.357629016141988],[7.259257430831592,1.3285193484227027],[7.319890555540721,1.3321595783487663],[7.40817423582077,1.3221149128950387],[7.470382201075554,1.3131355528382305],[7.535266018841002,1.3514337410907606],[7.5941366505622865,1.347997607372816],[7.6523174411058426,1.332473919038723],[7.7927589699957105,1.3571167140878424],[7.845754944417211,1.3445868270646333],[7.891957526074515,1.3365949783215632],[7.945877328316371,1.301979429187052],[7.9952942860788765,1.3232722404535775]]},
     {"id":"claude-deepseek","name":"DeepSeek V4.1 Flash","color":"#1646af","job":207,"started_at":"2026-11-24T17:10:39.928154Z","manifest":"formal-8h-207-20261125-010906","points":[[0.11604825887415145,0.9999451043818245],[0.5188047911061181,0.9795223671175218],[0.6116566450066037,0.9767375932896551],[0.6791617735889223,1.0208933797014286],[0.7416238425175349,1.0267379240972587],[0.8058035763767031,1.0195785804712352],[1.105683654414283,1.0828961445682168],[1.1751794633600448,1.142981012467996],[1.260284067524804,1.124278666224233],[1.3500921805699666,1.0299437896988595],[1.4232257580757142,1.1376985048356465],[1.528168333305253,1.1829708035933264],[1.6034800372521083,1.1808493032101075],[1.6821503319342932,1.175548481312615],[1.8829578247335221,1.1818030701386966],[1.946133533053928,1.1797359306012705],[2.0203229922056196,1.226030775167551],[2.074721806115574,1.236346172379366],[2.1401580488681793,1.2222105455240286],[2.208504133356942,1.2013989104875165],[2.2675573744376503,1.2271825180113063],[2.3161827058262294,1.2459837271640257],[2.3759442230727936,1.2079285452136832],[2.4250472255547844,1.2273136949423578],[2.4739475536346434,1.2361783012360184],[2.5297848869694604,1.2367460634229104],[2.588163902229733,1.2551546269757683],[2.635107050538063,1.230360476618045],[2.7094498852888744,1.2248282639355221],[2.755638601647483,1.227473894938272],[2.824677496949832,1.2193677124979394],[2.9017214128043918,1.2521893142305034],[2.948620212210549,1.24001594329706],[2.9928289761145908,1.263864533075086],[3.0376501116487713,1.2558155470396593],[3.116500675810708,1.2408087001372776],[3.1753889908393225,1.2221580100195835],[3.237006617254681,1.224022251072],[3.2906718813710745,1.235753218412692],[3.368283884723981,1.2648414603534375],[3.418146585027377,1.2440267950869868],[3.5066494099961387,1.2289202055006505],[3.5536262566513486,1.2302954814443772],[3.6142990685833825,1.2714681398754148],[3.677467412220107,1.2618986871926914],[3.7511546419726476,1.2174137775358473],[3.8588763372103374,1.266187834875228],[3.9104006669256424,1.254618978543281],[3.9599501994583344,1.2477121520037788],[4.081258289747768,1.2770380029083084],[4.129224323365423,1.2513193925482757],[4.2140885880258345,1.2600266590016294],[4.33370078391499,1.225923540430575],[4.409577101402813,1.2741051035973334],[4.522992183367411,1.2361236586699036],[4.584907640814781,1.2805345646665451],[4.655788620577918,1.2831791970424078],[4.706718930535846,1.3011412001538167],[4.752211745248901,1.2795346177652205],[4.884322795006964,1.299776077605139],[4.933753341701296,1.2995380648313128],[4.9954165175225995,1.3125622441302707],[5.061500168310271,1.2854279334048966],[5.1087230236000485,1.3118546369963702],[5.171599110033777,1.2922507006052986],[5.227086657749282,1.3194832013071693],[5.292254623042212,1.3305168447441733],[5.349693642788464,1.3003185773361647],[5.395581870012813,1.3249000081401148],[5.459439060820474,1.3211704720277255],[5.522009241647191,1.287475216862533],[5.654567511081695,1.2642880009392234],[5.708443240589566,1.2870097160979388],[5.775494520001941,1.2881981236553064],[5.933648816678259,1.2725304728140345],[6.013028184440401,1.3209178262070815],[6.073198858367072,1.3189772086077056],[6.243171138034927,1.3194272825342395],[6.4409337700075575,1.1784028657102223],[6.538906695312924,1.3010484028815799],[6.633277045024766,1.2734056326384824],[6.7048058216439355,1.2643578720730106],[6.960453833341599,1.314198653796871],[7.05564546611574,1.3030738392226198],[7.140660227802065,1.3372382581133462],[7.192642641928461,1.2893636853442083],[7.2557025039196015,1.2863474074997563],[7.413356429139773,1.2851711571683366],[7.59686996863948,1.326122534880721],[7.807126641141044,1.2780573070913008]]},
     {"id":"claude-kimi","name":"Kimi K3","color":"#3e92ce","job":226,"started_at":"2026-11-24T18:47:54.587189Z","manifest":"formal-8h-226-20261125-024746","points":[[0.12481613695621491,1.0015869844851708],[0.5840737458732393,0.9510577670426301],[0.8807777108748754,1.0143870650839104],[1.4257319408655167,1.0428802983336836],[1.8979347085952758,1.0528771082982362],[2.325677908062935,1.0677461256733796],[2.4258530355824366,1.1019058593927715],[2.9940799069404602,1.162034133996077],[3.2087889917029275,1.2099609698662221],[3.572327663368649,1.1695639051591178],[3.7086325724919638,1.1750478348828066],[3.950088828603427,1.2252849301346105],[4.234824608895514,1.1542362828348378],[4.472818538877699,1.2360317168717638],[4.734477724168036,1.2517794377496134],[5.403479109737608,1.2536636447299434],[5.539209379487567,1.247880610704044],[5.666361892819404,1.2096545947561181],[5.814067760838403,1.2254536751192047],[6.012041995260451,1.254374151716635],[6.658574665851063,1.3151588277549535],[7.371594666110145,1.080165132759621],[7.945110335283809,1.3133910314473505]]},
-    {"id":"claude-minimax","name":"MiniMax M3.1 Flash","color":"#c51d34","job":226,"started_at":"2026-11-24T18:47:54.587195Z","manifest":"formal-8h-226-20261125-024746","points":[[0.12296376672055986,0.9996089394658488],[0.30013030416435665,1.0376935286498439],[2.186919018096394,1.1288942851473536],[2.2960602305995095,1.1443008062954296],[2.419887724187639,1.1400903811748915],[2.484735695852174,1.1237219520129669],[2.602375911143091,1.1612339956657776],[2.654511420329412,1.1831945986524828],[2.7057919977770912,1.140419418551104],[2.779999320043458,1.1795410218834976],[2.8445812902847925,1.1929880027394837],[2.9063714830742944,1.164505222417741],[3.278992837270101,1.1749907711828784],[3.347263906399409,1.1714714142920342],[3.4021710394488442,1.181282901880073],[3.4567152916722828,1.1728789413344773],[3.6392257950041027,1.2015537058983914],[3.688530469470554,1.1844579817016097],[3.744711620873875,1.2087057622641664],[3.794679870605469,1.188247031549144],[3.8437635844945905,1.2079271214863072],[3.9029369272126093,1.1387188719130537],[3.995307540562418,1.210785169904222],[4.055362355311711,1.225774497233156],[4.113578458891975,1.1817622689269243],[4.164711545043521,1.1454341828230046],[4.229347671137916,1.208486764018554],[4.395626602239079,1.2131618912680715],[4.451539267235332,1.2041924223908187],[4.565739588075214,1.1857445512866311],[4.610002239478959,1.193777927225662],[4.666625021431181,1.1938953489508455],[5.0471496536334355,1.1613097796162106],[5.1161919519636365,1.1454643209148825],[5.181868481437365,1.2182433861916382],[5.229131562776035,1.2403724032571461],[5.291372973654005,1.199900200380528],[5.34461394197411,1.2023441443581449],[5.429215879175398,1.209283819331284],[5.507711960872014,1.2014720259391478],[5.5981467311249835,1.1420813414591517],[5.6517218475209345,1.205830348678596],[5.767974046998554,1.2020247956733288],[5.916161813934644,1.1808422603001694],[5.969531609217326,1.2110047431551083],[6.57460128472911,1.2184184359401034],[7.221078070865737,1.1989671150417454],[7.270248650842243,1.1850456398650673],[7.364716491103172,1.2085549452942443],[7.456546897821956,1.219484870466388],[7.498684386147393,1.2008917294106773]]}
+    {"id":"claude-minimax","name":"MiniMax M3.1 Flash","color":"#c51d34","job":226,"started_at":"2026-11-24T18:47:54.587195Z","manifest":"formal-8h-226-20261125-024746","points":[[0.12296376672055986,0.9996089394658488],[0.30013030416435665,1.0376935286498439],[2.186919018096394,1.1288942851473536],[2.2960602305995095,1.1443008062954296],[2.419887724187639,1.1400903811748915],[2.484735695852174,1.1237219520129669],[2.602375911143091,1.1612339956657776],[2.654511420329412,1.1831945986524828],[2.7057919977770912,1.140419418551104],[2.779999320043458,1.1795410218834976],[2.8445812902847925,1.1929880027394837],[2.9063714830742944,1.164505222417741],[3.278992837270101,1.1749907711828784],[3.347263906399409,1.1714714142920342],[3.4021710394488442,1.181282901880073],[3.4567152916722828,1.1728789413344773],[3.6392257950041027,1.2015537058983914],[3.688530469470554,1.1844579817016097],[3.744711620873875,1.2087057622641664],[3.794679870605469,1.188247031549144],[3.8437635844945905,1.2079271214863072],[3.9029369272126093,1.1387188719130537],[3.995307540562418,1.210785169904222],[4.055362355311711,1.225774497233156],[4.113578458891975,1.1817622689269243],[4.164711545043521,1.1454341828230046],[4.229347671137916,1.208486764018554],[4.395626602239079,1.2131618912680715],[4.451539267235332,1.2041924223908187],[4.565739588075214,1.1857445512866311],[4.610002239478959,1.193777927225662],[4.666625021431181,1.1938953489508455],[5.0471496536334355,1.1613097796162106],[5.1161919519636365,1.1454643209148825],[5.181868481437365,1.2182433861916382],[5.229131562776035,1.2403724032571461],[5.291372973654005,1.199900200380528],[5.34461394197411,1.2023441443581449],[5.429215879175398,1.209283819331284],[5.507711960872014,1.2014720259391478],[5.5981467311249835,1.1420813414591517],[5.6517218475209345,1.205830348678596],[5.767974046998554,1.2020247956733288],[5.916161813934644,1.1808422603001694],[5.969531609217326,1.2110047431551083],[6.57460128472911,1.2184184359401034],[7.221078070865737,1.1989671150417454],[7.270248650842243,1.1850456398650673],[7.364716491103172,1.2085549452942443],[7.456546897821956,1.219484870466388],[7.498684386147393,1.2008917294106773]]},
+    {"id":"agy-neon","name":"Gemini 4 Neon","color":"#098772","harness":"Antigravity CLI","job":689,"started_at":"2026-11-29T10:16:17.566699+00:00","manifest":"formal-8h-689-20261129-181023","trajectoryScope":"interpolated","points":[[0.12440211819277869,0.9997198978895423,{"baseline":3.574465559097007,"candidate":3.5754670549649745}],[0.777120534380277,1.2403287589135565,{"baseline":3.715555053204298,"candidate":2.995621141977608,"exp":"exp001b","title":"Cut synchronization and repeated work","detail":"Removed per-step PME host waits and redundant barostat work, and tested 32-bit PME accumulation."}],[1.0765121537446976,1.310439271288177,{"baseline":3.575355109060183,"candidate":2.7283638298977166,"exp":"exp002","title":"Fused Langevin integration and constraints","detail":"Combined integration with SETTLE and SHAKE and retuned the PME charge-spreading and force-interpolation kernels."}],[1.3880314697159661,1.4561249553837807,{"baseline":3.9959873487241566,"candidate":2.7442612901795655,"exp":"exp003","title":"Captured a complete MD step","detail":"Captured the steady-state step in a CUDA Graph and used FP32 for constraint calculations on eligible paths."}],[1.6760042899184757,2.151895230465115,{"baseline":3.979152138112113,"candidate":1.8491384161170572,"exp":"exp004","title":"GPU atom reordering and barostat coordinates","detail":"Moved atom reordering and coordinate unwrapping, saving, and restoration onto the GPU. It also retuned the fused integrator. The full Public candidate time fell from 2.744 s to 1.849 s.","milestone":{"label":"Move reordering to the GPU","x":0.85,"y":1.77}}],[2.0106097806162304,1.3636702912978167,{"baseline":3.580486185150221,"candidate":2.6256245428230613,"exp":"exp005"}],[2.3398305484321384,1.8240366203447618,{"baseline":3.820114471949637,"candidate":2.0943189568351954,"exp":"exp006b"}],[2.515211780005031,2.0865685740981306,{"baseline":3.5779134079348296,"candidate":1.7147355962079018,"exp":"exp007"}],[2.714144191344579,2.5689952722271676,{"baseline":4.050504185259342,"candidate":1.5766880651935935,"exp":"exp008","title":"Shared-memory bricks for PME","detail":"Recovered 8×4 register tiling from an earlier branch in exp007, then used shared-memory bricks for PME charge spreading and force interpolation in exp008. Candidate time fell from 1.715 s to 1.577 s.","milestone":{"label":"Tile the PME grid","x":1.95,"y":2.99}}],[3.0174082201719283,1.810740611120027,{"baseline":3.813312937039882,"candidate":2.105941024143249,"exp":"exp010"}],[3.239010109172927,2.494097473162786,{"baseline":3.6864328291267157,"candidate":1.4780628539156169,"exp":"exp011"}],[3.4777567289272944,2.3315886736269764,{"baseline":3.5813304288312793,"candidate":1.5360043859109282,"exp":"exp012"}],[3.8194739572869407,2.726683620642145,{"baseline":3.9874899657443166,"candidate":1.4623955399729311,"exp":"exp013","title":"24-step CUDA Graph","detail":"Stored box parameters in a fixed device buffer so eligible paths could replay up to 24 steps between barostat attempts without recapturing the graph.","milestone":{"label":"Replay 24-step CUDA Graphs","x":4.08,"y":2.28}}],[3.9628740161657334,2.486686344953553,{"baseline":3.570420303149149,"candidate":1.4358144968282431,"exp":"exp014"}],[4.171702751980887,2.775839567834605,{"baseline":3.9891911840531975,"candidate":1.4371115788817406,"exp":"exp015","title":"Ewald lookup table and neighbor-list tuning","detail":"Added a shared-memory lookup table for Ewald forces and adjusted block ordering, neighbor-list padding, and the GPU reorder interval."}],[4.3819761313994725,2.513631383883381,{"baseline":3.5714354258961976,"candidate":1.4208270348608494,"exp":"exp016"}],[5.23032610350185,2.5914867435091176,{"baseline":3.565459707984701,"candidate":1.3758355958852917,"exp":"exp020"}],[5.525380409558614,2.667554172519246,{"baseline":3.692510494031012,"candidate":1.3842307429295033,"exp":"exp021"}],[6.027165505290031,2.449794198375825,{"baseline":3.5660835162270814,"candidate":1.455666569294408,"exp":"exp024"}],[6.18825575682852,2.5586858637740493,{"baseline":3.7089892220683396,"candidate":1.4495680280961096,"exp":"exp025"}],[6.3455138666762245,2.7092568713476943,{"baseline":3.571805452927947,"candidate":1.3183709122240543,"exp":"exp026"}],[6.531350468463368,2.9523426268752213,{"baseline":3.686237869784236,"candidate":1.2485806478653103,"exp":"exp027","title":"Best Public checkpoint","detail":"After exp026 reverted three regressions, exp027 tuned the nonbonded launch to fit one wave of GPU blocks, skipped empty parts of interaction tiles, and sped up neighbor sorting and PME binning. Candidate time fell from 1.318 s to 1.249 s.","milestone":{"label":"Tune forces and neighbor search","x":5.8,"y":2.56}}],[6.6731920537683695,2.7580335552957207,{"baseline":3.6925462202634662,"candidate":1.3388329569716007,"exp":"exp028"}],[6.78419696284665,2.9052830567516303,{"baseline":3.6800534510985017,"candidate":1.2666763889137655,"exp":"exp029"}],[7.257489880190955,2.869885744041253,{"baseline":3.5766416213009506,"candidate":1.2462662071920931,"exp":"exp031","title":"Lower register pressure in direct forces","detail":"Reduced candidate time slightly on two runs, with a faster same-run stock baseline."}],[7.389966770145628,2.884890653878226,{"baseline":3.6811096959281713,"candidate":1.2759962638374418,"exp":"exp032"}],[7.68695665107833,2.934963889232581,{"baseline":3.680732269771397,"candidate":1.254097974859178,"exp":"exp036"}],[7.8400846458805935,2.896770367253576,{"baseline":3.632964148186147,"candidate":1.2541429549455643,"exp":"exp037"}],[7.919746695028411,2.8578576653647603,{"baseline":3.574969098204747,"candidate":1.2509262240491807,"exp":"exp038"}],[7.972239673535029,2.8751178163560245,{"baseline":3.58062590402551,"candidate":1.2453840617090464,"exp":"exp031","title":"Lower register pressure in direct forces","detail":"Reduced candidate time slightly on two runs, with a faster same-run stock baseline."}]]},
+    {"id":"codex-astra","name":"GPT‑6 Astra","color":"#8655c0","harness":"Codex","job":908,"started_at":"2026-11-29T16:14:01.039901+00:00","manifest":"formal-8h-908-20261130-001346","trajectoryScope":"public","points":[[0.12691833317279816,1.0000567434787306,{"baseline":3.5190381470602006,"candidate":3.5188384759239852,"exp":"000-original"}],[0.25651306139098273,1.0214400371081347,{"baseline":3.6398299026768655,"candidate":3.5634298347868025,"exp":"001-pme-sort-reuse"}],[0.5216971168253157,1.0436981236552096,{"baseline":3.647931589046493,"candidate":3.4951979948673397,"exp":"003-neighbor-capacity"}],[0.8375470980008444,1.0457921560875447,{"baseline":3.6420071441680193,"candidate":3.4825343859847635,"exp":"005-constraint-divisions"}],[0.9496559524536132,1.1047951494882093,{"baseline":3.6572505647782236,"candidate":3.3103427060414106,"exp":"006-neighbor-sort-reuse"}],[1.0983434773153729,1.1053170547912579,{"baseline":3.6378632900305092,"candidate":3.2912396260071546,"exp":"007-warp-block-bounds"}],[1.2522902008559968,1.1504117477528797,{"baseline":3.6391242428217083,"candidate":3.1633232622407377,"exp":"008-parallel-kinetic-energy"}],[1.6072173380189472,1.2003540536721868,{"baseline":3.5194523721002042,"candidate":2.9320119020994753,"exp":"011-parallel-molecule-scaling"}],[1.9554403028885523,1.2239995381484343,{"baseline":3.6361702689900994,"candidate":2.9707284648902714,"exp":"014-inverse-mass-settle"}],[2.157919395433532,1.2107361153849285,{"baseline":3.6426364658400416,"candidate":3.008613040903583,"exp":"015-neighbor-padding-16"}],[2.7133227028449376,1.2576814299446994,{"baseline":3.5120282869320363,"candidate":2.792462545214221,"exp":"020-integration-cuda-graph"}],[3.115133993360731,1.2430556783437092,{"baseline":3.517286576097831,"candidate":2.8295486979186535,"exp":"023-pme-independent-sort"}],[3.5928522549735176,1.263800614394454,{"baseline":3.5183854799252003,"candidate":2.783971965080127,"exp":"027-pme-shared-periodic-grid"}],[3.8176488786935807,1.2903846368231182,{"baseline":3.898234457941726,"candidate":3.0209864149801433,"exp":"030-pme-and-integration-graphs"}],[3.972242301106453,1.3158931938732306,{"baseline":3.882372682914138,"candidate":2.9503706691320986,"exp":"031-force-cuda-graphs"}],[4.25293138437801,1.3586878337743733,{"baseline":3.521874399157241,"candidate":2.592114473693073,"exp":"035-graph-boundary-events","title":"Graph boundary events","detail":"Kept internal event dependencies in the graph and preserved an external completion point."}],[4.729731215635936,1.0069706719139522,{"baseline":3.5189981509465724,"candidate":3.4946381747722626,"exp":"041-morton-block-order"}],[4.9208138284418315,1.390978059101453,{"baseline":3.5178728862665594,"candidate":2.5290642532054335,"exp":"043-complete-step-graphs","title":"Whole-step CUDA Graph","detail":"Unified the force and integration batches under one step-level graph."}],[5.3724939853615234,1.356834788189282,{"baseline":3.8873965439852327,"candidate":2.8650478140916675,"exp":"048-fused-settle-unroll-two"}],[5.708984740575155,1.3962369292538326,{"baseline":3.7050839560106397,"candidate":2.653621228877455,"exp":"052-owner-lane-force-inputs"}],[6.0872218317455715,1.4110864994842032,{"baseline":3.522166586248204,"candidate":2.496067099738866,"exp":"057-partial-settle-integration"}],[6.31334466709031,1.4613424760240374,{"baseline":3.527100134175271,"candidate":2.4136026920750737,"exp":"059-concurrent-settle-integration","title":"Concurrent fused SETTLE","detail":"Used a second queue for fused SETTLE while ordinary kernels processed disjoint particle slots."}],[6.947200991908709,1.4371322032568423,{"baseline":3.706732604885474,"candidate":2.579256519675255,"exp":"072-density-guarded-pme-reuse"}],[7.864996762010787,1.4595502262946716,{"baseline":3.523378560785204,"candidate":2.4140166589058936,"exp":"075-conditional-bounds-compact-launch"}],[7.922571447756555,1.4547240921427769,{"baseline":3.5137833959888667,"candidate":2.4154294377658516,"exp":"059-concurrent-settle-integration","title":"Concurrent fused SETTLE","detail":"Used a second queue for fused SETTLE while ordinary kernels processed disjoint particle slots."}]]}
   ]
   </script>
   <script id="case-data" type="application/json">
-  {"modelIds":["claude-opus","codex-sol","claude-kimi","claude-deepseek","claude-glm","claude-minimax"],"steps":3000,"timestepFs":4,"samples":5,
-    "cases":[
-      {"name":"DHFR","atoms":23558,"measurements":{"claude-opus":{"baselineSeconds":0.7663506909739226,"candidateSeconds":0.2642503909301013,"baselineThroughput":1352.905415512022,"candidateThroughput":3923.551432982558},"codex-sol":{"baselineSeconds":0.7584302409086376,"candidateSeconds":0.5036442850250751,"baselineThroughput":1367.034097635481,"candidateThroughput":2058.595780449252},"claude-kimi":{"baselineSeconds":0.7604518928565085,"candidateSeconds":0.4895367259159684,"baselineThroughput":1363.39985440162,"candidateThroughput":2117.9207710311243},"claude-deepseek":{"baselineSeconds":0.7664813420269638,"candidateSeconds":0.510296915890649,"baselineThroughput":1352.6748051794411,"candidateThroughput":2031.7583111205297},"claude-glm":{"baselineSeconds":0.7576562389731407,"candidateSeconds":0.48450363893061876,"baselineThroughput":1368.430624164312,"candidateThroughput":2139.9220081987255},"claude-minimax":{"baselineSeconds":0.7788479430601001,"candidateSeconds":0.5926675531081855,"baselineThroughput":1331.1969418913839,"candidateThroughput":1749.3787108179051}}},
-      {"name":"TYK2","atoms":48940,"measurements":{"claude-opus":{"baselineSeconds":1.0905541349202394,"candidateSeconds":0.38483373005874455,"baselineThroughput":950.7093383088488,"candidateThroughput":2694.1505357176807},"codex-sol":{"baselineSeconds":1.0784035101532936,"candidateSeconds":0.794235223904252,"baselineThroughput":961.4212029527057,"candidateThroughput":1305.406721831554},"claude-kimi":{"baselineSeconds":1.2104735791217536,"candidateSeconds":0.8767003170214593,"baselineThroughput":856.5242710644204,"candidateThroughput":1182.616202903257},"claude-deepseek":{"baselineSeconds":1.1277275988832116,"candidateSeconds":0.8230313009116799,"baselineThroughput":919.3709553856293,"candidateThroughput":1259.7333769098775},"claude-glm":{"baselineSeconds":1.085299365920946,"candidateSeconds":0.7621372849680483,"baselineThroughput":955.3124534632053,"candidateThroughput":1360.3848288874444},"claude-minimax":{"baselineSeconds":1.1167357650119811,"candidateSeconds":0.8415997768752277,"baselineThroughput":928.420162122126,"candidateThroughput":1231.9394901095748}}},
-      {"name":"BACE","atoms":69983,"measurements":{"claude-opus":{"baselineSeconds":1.4058851799927652,"candidateSeconds":0.5387088858988136,"baselineThroughput":737.4713203857341,"candidateThroughput":1924.6016301924217},"codex-sol":{"baselineSeconds":1.3451786609366536,"candidateSeconds":0.8703259669709951,"baselineThroughput":770.7526368862198,"candidateThroughput":1191.277796304741},"claude-kimi":{"baselineSeconds":1.5164762630593032,"candidateSeconds":1.1719702838454396,"baselineThroughput":683.6902266497626,"candidateThroughput":884.6640689541016},"claude-deepseek":{"baselineSeconds":1.4006159100681543,"candidateSeconds":1.026385254925117,"baselineThroughput":740.2457679847068,"candidateThroughput":1010.1470135360069},"claude-glm":{"baselineSeconds":1.4010155459400266,"candidateSeconds":1.0115276949945837,"baselineThroughput":740.0346148938324,"candidateThroughput":1024.9842936881244},"claude-minimax":{"baselineSeconds":1.4048114309553057,"candidateSeconds":1.097279590088874,"baselineThroughput":738.0349968358038,"candidateThroughput":944.8822427436423}}},
-      {"name":"ApoA1","atoms":92224,"measurements":{"claude-opus":{"baselineSeconds":1.753066605888307,"candidateSeconds":0.7919765119440854,"baselineThroughput":591.4207689072011,"candidateThroughput":1309.1297334752264},"codex-sol":{"baselineSeconds":1.5816165481228381,"candidateSeconds":1.3336340368259698,"baselineThroughput":655.5318362282813,"candidateThroughput":777.4246692650177},"claude-kimi":{"baselineSeconds":1.7692798520438373,"candidateSeconds":1.4395893539767712,"baselineThroughput":586.0011341915803,"candidateThroughput":720.2053815804541},"claude-deepseek":{"baselineSeconds":1.65238508884795,"candidateSeconds":1.331608904991299,"baselineThroughput":627.456642520819,"candidateThroughput":778.6069889693135},"claude-glm":{"baselineSeconds":1.6412202189676464,"candidateSeconds":1.3137526281643659,"baselineThroughput":631.7250957657368,"candidateThroughput":789.1896676535395},"claude-minimax":{"baselineSeconds":1.648436919087544,"candidateSeconds":1.4280875700060278,"baselineThroughput":628.9594633526515,"candidateThroughput":726.005898920907}}},
-      {"name":"Water 100K","atoms":100002,"measurements":{"claude-opus":{"baselineSeconds":1.6240577320568264,"candidateSeconds":0.7085328761022538,"baselineThroughput":638.4009506157888,"candidateThroughput":1463.3054230363919},"codex-sol":{"baselineSeconds":1.4228691440075636,"candidateSeconds":0.9351467620581388,"baselineThroughput":728.668552808598,"candidateThroughput":1108.7029780417945},"claude-kimi":{"baselineSeconds":1.4897933569736779,"candidateSeconds":1.1907575537916273,"baselineThroughput":695.9354430913323,"candidateThroughput":870.7062127790888},"claude-deepseek":{"baselineSeconds":1.501454500015825,"candidateSeconds":1.2186141461133957,"baselineThroughput":690.5304156663237,"candidateThroughput":850.802531143047},"claude-glm":{"baselineSeconds":1.5007666661404073,"candidateSeconds":1.2498861660715193,"baselineThroughput":690.8469007153441,"candidateThroughput":829.5155416102698},"claude-minimax":{"baselineSeconds":1.4854665300808847,"candidateSeconds":1.3324060689192265,"baselineThroughput":697.9625451026119,"candidateThroughput":778.1411569529957}}},
-      {"name":"Cellulose","atoms":408609,"measurements":{"claude-opus":{"baselineSeconds":5.882358865113929,"candidateSeconds":3.2637668340466917,"baselineThroughput":176.25582249816023,"candidateThroughput":317.6697517679253},"codex-sol":{"baselineSeconds":5.866888629971072,"candidateSeconds":4.479005387984216,"baselineThroughput":176.7205865649971,"candidateThroughput":231.47996266792023},"claude-kimi":{"baselineSeconds":5.865897424984723,"candidateSeconds":4.715517845004797,"baselineThroughput":176.7504483770785,"candidateThroughput":219.86980732101233},"claude-deepseek":{"baselineSeconds":5.87884664000012,"candidateSeconds":4.90529928705655,"baselineThroughput":176.36112378668528,"candidateThroughput":211.36325009480453},"claude-glm":{"baselineSeconds":6.067096763057634,"candidateSeconds":5.2630858269985765,"baselineThroughput":170.88898372497425,"candidateThroughput":196.99469742283577},"claude-minimax":{"baselineSeconds":6.1684957321267575,"candidateSeconds":5.506347023881972,"baselineThroughput":168.0798763627473,"candidateThroughput":188.2918013527336}}}
-    ]}
+  {"modelIds":["agy-neon","claude-opus","codex-astra","codex-sol","claude-kimi","claude-deepseek","claude-glm","claude-minimax"],"steps":3000,"timestepFs":4,"samples":5,"cases":[{"name":"DHFR","atoms":23558,"measurements":{"claude-opus":{"baselineSeconds":0.7663506909739226,"candidateSeconds":0.2642503909301013,"baselineThroughput":1352.905415512022,"candidateThroughput":3923.551432982558},"codex-sol":{"baselineSeconds":0.7584302409086376,"candidateSeconds":0.5036442850250751,"baselineThroughput":1367.034097635481,"candidateThroughput":2058.595780449252},"claude-kimi":{"baselineSeconds":0.7604518928565085,"candidateSeconds":0.4895367259159684,"baselineThroughput":1363.39985440162,"candidateThroughput":2117.9207710311243},"claude-deepseek":{"baselineSeconds":0.7664813420269638,"candidateSeconds":0.510296915890649,"baselineThroughput":1352.6748051794411,"candidateThroughput":2031.7583111205297},"claude-glm":{"baselineSeconds":0.7576562389731407,"candidateSeconds":0.48450363893061876,"baselineThroughput":1368.430624164312,"candidateThroughput":2139.9220081987255},"claude-minimax":{"baselineSeconds":0.7788479430601001,"candidateSeconds":0.5926675531081855,"baselineThroughput":1331.1969418913839,"candidateThroughput":1749.3787108179051},"agy-neon":{"baselineSeconds":0.7580277840606868,"candidateSeconds":0.19647353189066052,"baselineThroughput":1367.7598919210525,"candidateThroughput":5277.046684216933},"codex-astra":{"baselineSeconds":0.7594667740631849,"candidateSeconds":0.4835832449607551,"baselineThroughput":1365.1683462767812,"candidateThroughput":2143.9948774158643},"agy-neon-8h":{"baselineSeconds":0.7682113079354167,"candidateSeconds":0.23898945096880198,"baselineThroughput":1349.6286624397924,"candidateThroughput":4338.266797120453}}},{"name":"TYK2","atoms":48940,"measurements":{"claude-opus":{"baselineSeconds":1.0905541349202394,"candidateSeconds":0.38483373005874455,"baselineThroughput":950.7093383088488,"candidateThroughput":2694.1505357176807},"codex-sol":{"baselineSeconds":1.0784035101532936,"candidateSeconds":0.794235223904252,"baselineThroughput":961.4212029527057,"candidateThroughput":1305.406721831554},"claude-kimi":{"baselineSeconds":1.2104735791217536,"candidateSeconds":0.8767003170214593,"baselineThroughput":856.5242710644204,"candidateThroughput":1182.616202903257},"claude-deepseek":{"baselineSeconds":1.1277275988832116,"candidateSeconds":0.8230313009116799,"baselineThroughput":919.3709553856293,"candidateThroughput":1259.7333769098775},"claude-glm":{"baselineSeconds":1.085299365920946,"candidateSeconds":0.7621372849680483,"baselineThroughput":955.3124534632053,"candidateThroughput":1360.3848288874444},"claude-minimax":{"baselineSeconds":1.1167357650119811,"candidateSeconds":0.8415997768752277,"baselineThroughput":928.420162122126,"candidateThroughput":1231.9394901095748},"agy-neon":{"baselineSeconds":1.0849892059341073,"candidateSeconds":0.3080354337580502,"baselineThroughput":955.5855434592831,"candidateThroughput":3365.84654353228},"codex-astra":{"baselineSeconds":1.081238792045042,"candidateSeconds":0.6641740610357374,"baselineThroughput":958.9001131184066,"candidateThroughput":1561.0365728272736},"agy-neon-8h":{"baselineSeconds":1.0902369818650186,"candidateSeconds":0.360287819057703,"baselineThroughput":950.9859023736229,"candidateThroughput":2877.699286952435}}},{"name":"BACE","atoms":69983,"measurements":{"claude-opus":{"baselineSeconds":1.4058851799927652,"candidateSeconds":0.5387088858988136,"baselineThroughput":737.4713203857341,"candidateThroughput":1924.6016301924217},"codex-sol":{"baselineSeconds":1.3451786609366536,"candidateSeconds":0.8703259669709951,"baselineThroughput":770.7526368862198,"candidateThroughput":1191.277796304741},"claude-kimi":{"baselineSeconds":1.5164762630593032,"candidateSeconds":1.1719702838454396,"baselineThroughput":683.6902266497626,"candidateThroughput":884.6640689541016},"claude-deepseek":{"baselineSeconds":1.4006159100681543,"candidateSeconds":1.026385254925117,"baselineThroughput":740.2457679847068,"candidateThroughput":1010.1470135360069},"claude-glm":{"baselineSeconds":1.4010155459400266,"candidateSeconds":1.0115276949945837,"baselineThroughput":740.0346148938324,"candidateThroughput":1024.9842936881244},"claude-minimax":{"baselineSeconds":1.4048114309553057,"candidateSeconds":1.097279590088874,"baselineThroughput":738.0349968358038,"candidateThroughput":944.8822427436423},"agy-neon":{"baselineSeconds":1.349324974231422,"candidateSeconds":0.4037328199483454,"baselineThroughput":768.3842067701764,"candidateThroughput":2568.0349695936306},"codex-astra":{"baselineSeconds":1.3391905950848013,"candidateSeconds":0.8601348858792335,"baselineThroughput":774.1989854210011,"candidateThroughput":1205.3923367381833},"agy-neon-8h":{"baselineSeconds":1.4122446251567453,"candidateSeconds":0.4659221740439534,"baselineThroughput":734.1504308327075,"candidateThroughput":2225.264341898851}}},{"name":"ApoA1","atoms":92224,"measurements":{"claude-opus":{"baselineSeconds":1.753066605888307,"candidateSeconds":0.7919765119440854,"baselineThroughput":591.4207689072011,"candidateThroughput":1309.1297334752264},"codex-sol":{"baselineSeconds":1.5816165481228381,"candidateSeconds":1.3336340368259698,"baselineThroughput":655.5318362282813,"candidateThroughput":777.4246692650177},"claude-kimi":{"baselineSeconds":1.7692798520438373,"candidateSeconds":1.4395893539767712,"baselineThroughput":586.0011341915803,"candidateThroughput":720.2053815804541},"claude-deepseek":{"baselineSeconds":1.65238508884795,"candidateSeconds":1.331608904991299,"baselineThroughput":627.456642520819,"candidateThroughput":778.6069889693135},"claude-glm":{"baselineSeconds":1.6412202189676464,"candidateSeconds":1.3137526281643659,"baselineThroughput":631.7250957657368,"candidateThroughput":789.1896676535395},"claude-minimax":{"baselineSeconds":1.648436919087544,"candidateSeconds":1.4280875700060278,"baselineThroughput":628.9594633526515,"candidateThroughput":726.005898920907},"agy-neon":{"baselineSeconds":1.5913706989958882,"candidateSeconds":0.5909060691483319,"baselineThroughput":651.5138180275612,"candidateThroughput":1754.5935879357803},"codex-astra":{"baselineSeconds":1.5747381001710892,"candidateSeconds":1.1387409451417625,"baselineThroughput":658.3951959296315,"candidateThroughput":910.4792485273533},"agy-neon-8h":{"baselineSeconds":1.6507745129056275,"candidateSeconds":0.6688154190778732,"baselineThroughput":628.0688197536234,"candidateThroughput":1550.203494754179}}},{"name":"Water 100K","atoms":100002,"measurements":{"claude-opus":{"baselineSeconds":1.6240577320568264,"candidateSeconds":0.7085328761022538,"baselineThroughput":638.4009506157888,"candidateThroughput":1463.3054230363919},"codex-sol":{"baselineSeconds":1.4228691440075636,"candidateSeconds":0.9351467620581388,"baselineThroughput":728.668552808598,"candidateThroughput":1108.7029780417945},"claude-kimi":{"baselineSeconds":1.4897933569736779,"candidateSeconds":1.1907575537916273,"baselineThroughput":695.9354430913323,"candidateThroughput":870.7062127790888},"claude-deepseek":{"baselineSeconds":1.501454500015825,"candidateSeconds":1.2186141461133957,"baselineThroughput":690.5304156663237,"candidateThroughput":850.802531143047},"claude-glm":{"baselineSeconds":1.5007666661404073,"candidateSeconds":1.2498861660715193,"baselineThroughput":690.8469007153441,"candidateThroughput":829.5155416102698},"claude-minimax":{"baselineSeconds":1.4854665300808847,"candidateSeconds":1.3324060689192265,"baselineThroughput":697.9625451026119,"candidateThroughput":778.1411569529957},"agy-neon":{"baselineSeconds":1.6498857522383332,"candidateSeconds":0.49503243435174227,"baselineThroughput":628.4071479454958,"candidateThroughput":2094.408220660766},"codex-astra":{"baselineSeconds":1.4227509000338614,"candidateSeconds":1.0658956058323383,"baselineThroughput":728.7291120148468,"candidateThroughput":972.7031374619298},"agy-neon-8h":{"baselineSeconds":1.5180265698581934,"candidateSeconds":0.5442291749641299,"baselineThroughput":682.9919980233632,"candidateThroughput":1905.0797856773029}}},{"name":"Cellulose","atoms":408609,"measurements":{"claude-opus":{"baselineSeconds":5.882358865113929,"candidateSeconds":3.2637668340466917,"baselineThroughput":176.25582249816023,"candidateThroughput":317.6697517679253},"codex-sol":{"baselineSeconds":5.866888629971072,"candidateSeconds":4.479005387984216,"baselineThroughput":176.7205865649971,"candidateThroughput":231.47996266792023},"claude-kimi":{"baselineSeconds":5.865897424984723,"candidateSeconds":4.715517845004797,"baselineThroughput":176.7504483770785,"candidateThroughput":219.86980732101233},"claude-deepseek":{"baselineSeconds":5.87884664000012,"candidateSeconds":4.90529928705655,"baselineThroughput":176.36112378668528,"candidateThroughput":211.36325009480453},"claude-glm":{"baselineSeconds":6.067096763057634,"candidateSeconds":5.2630858269985765,"baselineThroughput":170.88898372497425,"candidateThroughput":196.99469742283577},"claude-minimax":{"baselineSeconds":6.1684957321267575,"candidateSeconds":5.506347023881972,"baselineThroughput":168.0798763627473,"candidateThroughput":188.2918013527336},"agy-neon":{"baselineSeconds":5.922104936093092,"candidateSeconds":2.1559302946552634,"baselineThroughput":175.0728856020565,"candidateThroughput":480.90608614309855},"codex-astra":{"baselineSeconds":5.886299408972263,"candidateSeconds":4.544499286916107,"baselineThroughput":176.13782921399564,"candidateThroughput":228.14394601953418},"agy-neon-8h":{"baselineSeconds":5.973703511059284,"candidateSeconds":2.262633337872103,"baselineThroughput":173.5606727184473,"candidateThroughput":458.2271385495717}}}],"expertReferences":[{"id":"pme","name":"cuPotential without Prolate","color":"#337329","systems":{"DHFR":{"stockSeconds":0.786343676969409,"candidateSeconds":0.20063570328056812,"judgePass":true},"TYK2":{"stockSeconds":1.1294847801327705,"candidateSeconds":0.30411232402548194,"judgePass":true},"BACE":{"stockSeconds":1.397438442800194,"candidateSeconds":0.4261810523457825,"judgePass":true},"ApoA1":{"stockSeconds":1.582141064107418,"candidateSeconds":0.5665237279608846,"judgePass":true},"Water 100K":{"stockSeconds":1.4406172721646726,"candidateSeconds":0.5083015328273177,"judgePass":false},"Cellulose":{"stockSeconds":5.890030863694847,"candidateSeconds":2.127003826200962,"judgePass":true}}},{"id":"prolate","name":"cuPotential with Prolate","color":"#92611b","systems":{"DHFR":{"stockSeconds":0.786343676969409,"candidateSeconds":0.1915363511070609,"judgePass":false},"TYK2":{"stockSeconds":1.1294847801327705,"candidateSeconds":0.2623171340674162,"judgePass":false},"BACE":{"stockSeconds":1.397438442800194,"candidateSeconds":0.3520132303237915,"judgePass":false},"ApoA1":{"stockSeconds":1.582141064107418,"candidateSeconds":0.4771003210917115,"judgePass":false},"Water 100K":{"stockSeconds":1.4406172721646726,"candidateSeconds":0.43645013123750687,"judgePass":false},"Cellulose":{"stockSeconds":5.890030863694847,"candidateSeconds":1.8131948849186301,"judgePass":false}}}],"runLabels":{"agy-neon":"20h"},"earlierRuns":[{"modelId":"agy-neon","runLabel":"8h","measurementId":"agy-neon-8h","color":"#789b92"}]}
+  </script>
+  <script id="private-md-mfu-data" type="application/json">
+  [
+    ["agy-neon", 20.49520705, 14.87728118],
+    ["agy-neon-8h", 18.73148483, 12.26105912],
+    ["claude-opus", 14.2903875, 15.99619779],
+    ["codex-astra", 9.71304139, 9.48553886],
+    ["codex-sol", 9.53986712, 10.13414763],
+    ["claude-deepseek", 8.66585147, 9.25579797],
+    ["claude-kimi", 8.60549933, 8.88979534],
+    ["claude-glm", 8.43413744, 8.39209062],
+    ["claude-minimax", 7.87685893, 8.29858544],
+    ["stock", 6.9279939, 6.86244951]
+  ]
   </script>
   <script id="score-icons" type="application/json">
 {
@@ -1053,25 +1186,28 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
   "claude-kimi": "data:image/png;base64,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",
   "claude-deepseek": "data:image/png;base64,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",
   "claude-glm": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAEqklEQVR42u2cTYgUVxCAv+6ZRSEhwaAG9GByMAcRTOLBi5GAEYwxF+Ml7km8qCcTAhFP6km8ZPEk8SJRZA+yCMF4yc8hMQT1EgX/8BAFFVxxwSWy2d2Z8fDqkaYzvdObOFXzXl7BY2Z256e66tXX9fpVNSRJkiRJkiRJkiT5P0pW4z1NYBbYDYwALaDRZ73aottDYB3wWP7e6aLXWeBjed5vvVrAQmAUGK7zgVweVwFP5QA0RkseP5Tfb3RxKsDe0vv7OdryeBtYXHd2NsTi1+TDswqKzsjjwQrj+dfvAtNivLaC8WZkrK07Xb2Xvy4dWD+Hd9APBR2yLk59GbipOPv8se8r2aan8YYVjedn0iNguRgrr9DrlIFTx+oazyu9UrinGSId4KMe3Nul7NQO8AewSGyT1+HeEHDZgHtHKrzsjbkaeCY6aTh1Voy4vsKp/xD/hq/kS6bkS/o5/pLf+kW8W8W9hcBVA6furxu6jVKIaI4nwIoSQsqhe8KAe+d7Ga/s6Q6wWc5ynZqJ9n+RjhjslsyuXEKnnCwPA6fleRO9JP4dYFxet0NbFfmZ+BYwaXAy21iHe82KUM6UjdcueTiTMQSckYho9ToDvqClWhM4JLmoj4DgxDv22AAl8cEZb7tyvteSJH5ZRRIfhHil3wQmCgemlbJsqZvvDepJpCnKXxygJD640D1qwD2fxDdC5Z4Pma0F47WVuDdXEh8M9zK5AjMuhtPk3rYYuJcBPxpwbyQW7h024N4lSdSD594mRe55PDyV653Bc+914IEB93bEEroXDLh3PBbjHTDg3u/Aghi4t0FCVvPS/J+4/e2guZcDrwH3DLYkd8YSuucMuHcyFuN9ZrAleQN4KQburRPDaXJvCrevEfRSLQdeAe4YcG9PLKE7qhi6/jdGYzHeHgPu3QFeLax4guXe24XqBi3uzQhvg+ZeQ8581w2493ksoXvSYKl2Lhbj7TTg3j1Z5fQsQRv0LclVsu7ULkHbEAP3FsgVD+2l2oFYQve4AfcuxFKK8alBPfUDuaodfCmGVT31phi4N4Tb4dLm3uFYuDdiwL2fSnvKwS7VthmUoI1T3UcSFPdW4OpKNErQitzbGgP3cuBnA+4djYV7Rwy496s4L3jubTHg3gSuajX4UoxluDpi7dLb7SGHblZQ/HsD7h2LhXsHDbh3ZY4SNM9DzZH/W+5tNChBm8R1KXXjXj5os6uKe21gKfANf/e1ZUrdQrtx9ycodwt5vd4HlhR62/qJsLZEwnVcT19WugHGnMY9b8C9Ez36hj8w6CidlovFtVZAXvEvDbh3FdcbXOaen/1LgfsyK6b73Ms8g9tVbOG6WOfVdL3eoATtGa4rvaxoMRP4bpBXQH5DZhHuPgHaW5K7KhT1r/cbRMRFcWat4iSv6JiBl0/14N574kzNJpwJ4I26Z36v+D6DLclbuJ7gbtzzRZl3DSLik/le+VkrYNbM96ZxdyGa6y5FYwbFSfNeAS2WvKujYLziTNrbI3S/UMSJP+7f6jbhFP95WnbWppTugtYEvpULBVXJ8hqBeKaQxPvEeBK3SX+zy00wkiRJkiRJkiRJkiRJ8iLkOcw+qbHx6HO2AAAAAElFTkSuQmCC",
-  "claude-minimax": "data:image/png;base64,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"
+  "claude-minimax": "data:image/png;base64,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",
+  "agy-neon": "data:image/png;base64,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"
 }
   </script>
   <script id="rbfe-data" type="application/json">
-    {"modelIds":["claude-opus","codex-sol","claude-kimi","claude-deepseek","claude-glm","claude-minimax"],"steps":3000,"timestepFs":4.0,"samples":5,"replicas":11,"repairedModels":["claude-kimi","claude-glm"],"legs":["complex","solvent"],"cases":[
-      {"name":"MCL1","edgeId":"e07_jacs_set_mcl1","atomsByLeg":{"complex":14214,"solvent":1748},"measurements":{"claude-opus":{"complex":{"baselineSeconds":12.148996222065762,"candidateSeconds":5.2004791020881385},"solvent":{"baselineSeconds":4.889900522073731,"candidateSeconds":2.472862496972084}},"codex-sol":{"complex":{"baselineSeconds":11.980594035005197,"candidateSeconds":9.935122431954369},"solvent":{"baselineSeconds":4.912229334004223,"candidateSeconds":3.6871069320477545}},"claude-kimi":{"complex":{"baselineSeconds":12.059204092947766,"candidateSeconds":9.98702260479331},"solvent":{"baselineSeconds":4.910439220955595,"candidateSeconds":3.1264167721383274}},"claude-deepseek":{"complex":{"baselineSeconds":12.073457757942379,"candidateSeconds":7.346878523938358},"solvent":{"baselineSeconds":5.007586176972836,"candidateSeconds":3.294305650051683}},"claude-glm":{"complex":{"baselineSeconds":12.12254467094317,"candidateSeconds":9.750517064007},"solvent":{"baselineSeconds":5.084699232131243,"candidateSeconds":3.5116869239136577}},"claude-minimax":{"complex":{"baselineSeconds":12.061151787871495,"candidateSeconds":8.992056186078116},"solvent":{"baselineSeconds":5.081115401117131,"candidateSeconds":4.358624563086778}}}},
-      {"name":"TYK2","edgeId":"e37_jacs_set_tyk2","atomsByLeg":{"complex":34082,"solvent":1753},"measurements":{"claude-opus":{"complex":{"baselineSeconds":18.029653671896085,"candidateSeconds":6.592079501133412},"solvent":{"baselineSeconds":4.901939508039504,"candidateSeconds":2.4756328989751637}},"codex-sol":{"complex":{"baselineSeconds":18.021271244855598,"candidateSeconds":14.48307083081454},"solvent":{"baselineSeconds":4.946202134946361,"candidateSeconds":3.672599551966414}},"claude-kimi":{"complex":{"baselineSeconds":18.08766752597876,"candidateSeconds":15.215597464004532},"solvent":{"baselineSeconds":4.930829074932262,"candidateSeconds":3.098922544158995}},"claude-deepseek":{"complex":{"baselineSeconds":17.808704226044938,"candidateSeconds":11.079924100078642},"solvent":{"baselineSeconds":4.978084492962807,"candidateSeconds":3.2863868030253798}},"claude-glm":{"complex":{"baselineSeconds":18.231412621913478,"candidateSeconds":14.460858364822343},"solvent":{"baselineSeconds":5.038573903031647,"candidateSeconds":3.2549939381424338}},"claude-minimax":{"complex":{"baselineSeconds":18.20077675790526,"candidateSeconds":13.274629456922412},"solvent":{"baselineSeconds":5.043596428819001,"candidateSeconds":4.331854905001819}}}},
-      {"name":"SHP2","edgeId":"e29_merck_shp2","atomsByLeg":{"complex":65654,"solvent":1780},"measurements":{"claude-opus":{"complex":{"baselineSeconds":31.363364612217993,"candidateSeconds":13.35104968608357},"solvent":{"baselineSeconds":6.691400382900611,"candidateSeconds":6.088512964081019}},"codex-sol":{"complex":{"baselineSeconds":31.64549027616158,"candidateSeconds":27.032272887881845},"solvent":{"baselineSeconds":6.7332215930800885,"candidateSeconds":5.416681888047606}},"claude-kimi":{"complex":{"baselineSeconds":32.04809708194807,"candidateSeconds":28.050659486092627},"solvent":{"baselineSeconds":6.736890634987503,"candidateSeconds":4.97801358695142}},"claude-deepseek":{"complex":{"baselineSeconds":31.712861196137965,"candidateSeconds":20.821838102070615},"solvent":{"baselineSeconds":6.886413505999371,"candidateSeconds":5.110890086041763}},"claude-glm":{"complex":{"baselineSeconds":32.06306771398522,"candidateSeconds":27.068046245956793},"solvent":{"baselineSeconds":6.949806450866163,"candidateSeconds":5.381919672014192}},"claude-minimax":{"complex":{"baselineSeconds":32.13202511286363,"candidateSeconds":24.1038363808766},"solvent":{"baselineSeconds":6.9531715370249,"candidateSeconds":6.231708395993337}}}},
-      {"name":"CDK8","edgeId":"e17_merck_cdk8","atomsByLeg":{"complex":95850,"solvent":1760},"measurements":{"claude-opus":{"complex":{"baselineSeconds":42.445022384868935,"candidateSeconds":14.800018325913697},"solvent":{"baselineSeconds":4.924223478883505,"candidateSeconds":2.46790238795802}},"codex-sol":{"complex":{"baselineSeconds":42.3732889839448,"candidateSeconds":37.14369530789554},"solvent":{"baselineSeconds":4.952949952101335,"candidateSeconds":3.699911236995831}},"claude-kimi":{"complex":{"baselineSeconds":41.477067227009684,"candidateSeconds":37.18577673798427},"solvent":{"baselineSeconds":4.94707123702392,"candidateSeconds":3.0879052141681314}},"claude-deepseek":{"complex":{"baselineSeconds":41.48303609690629,"candidateSeconds":31.225219996180385},"solvent":{"baselineSeconds":5.014956194907427,"candidateSeconds":3.286483672913164}},"claude-glm":{"complex":{"baselineSeconds":41.94338307110593,"candidateSeconds":38.06295946496539},"solvent":{"baselineSeconds":5.074979034019634,"candidateSeconds":3.4639363950118423}},"claude-minimax":{"complex":{"baselineSeconds":41.59069755813107,"candidateSeconds":34.01762254303321},"solvent":{"baselineSeconds":5.068511758930981,"candidateSeconds":4.329673650907353}}}}
-    ]}
+  {"modelIds":["agy-neon","claude-opus","codex-astra","codex-sol","claude-kimi","claude-deepseek","claude-glm","claude-minimax"],"steps":3000,"timestepFs":4.0,"samples":5,"replicas":11,"repairedModels":["claude-kimi","claude-glm"],"legs":["complex","solvent"],"measurementIdsByRun":{"agy-neon":"exp044","agy-neon-8h":"agy-neon"},"cases":[
+    {"name":"MCL1","edgeId":"e07_jacs_set_mcl1","atomsByLeg":{"complex":14214,"solvent":1748},"measurements":{"claude-opus":{"complex":{"baselineSeconds":12.148996222065762,"candidateSeconds":5.2004791020881385},"solvent":{"baselineSeconds":4.889900522073731,"candidateSeconds":2.472862496972084}},"codex-sol":{"complex":{"baselineSeconds":11.980594035005197,"candidateSeconds":9.935122431954369},"solvent":{"baselineSeconds":4.912229334004223,"candidateSeconds":3.6871069320477545}},"claude-kimi":{"complex":{"baselineSeconds":12.059204092947766,"candidateSeconds":9.98702260479331},"solvent":{"baselineSeconds":4.910439220955595,"candidateSeconds":3.1264167721383274}},"claude-deepseek":{"complex":{"baselineSeconds":12.073457757942379,"candidateSeconds":7.346878523938358},"solvent":{"baselineSeconds":5.007586176972836,"candidateSeconds":3.294305650051683}},"claude-glm":{"complex":{"baselineSeconds":12.12254467094317,"candidateSeconds":9.750517064007},"solvent":{"baselineSeconds":5.084699232131243,"candidateSeconds":3.5116869239136577}},"claude-minimax":{"complex":{"baselineSeconds":12.061151787871495,"candidateSeconds":8.992056186078116},"solvent":{"baselineSeconds":5.081115401117131,"candidateSeconds":4.358624563086778}},"agy-neon":{"complex":{"baselineSeconds":11.987107665045187,"candidateSeconds":6.03861399483867},"solvent":{"baselineSeconds":4.925774117000401,"candidateSeconds":2.4928167189937085}},"codex-astra":{"complex":{"baselineSeconds":11.954756323015317,"candidateSeconds":9.299427379854023},"solvent":{"baselineSeconds":5.026258876081556,"candidateSeconds":3.5949210508260876}},"exp044":{"complex":{"baselineSeconds":11.971199279185385,"candidateSeconds":5.981206631753594},"solvent":{"baselineSeconds":4.884843388106674,"candidateSeconds":2.528283146210015}}}},
+    {"name":"TYK2","edgeId":"e37_jacs_set_tyk2","atomsByLeg":{"complex":34082,"solvent":1753},"measurements":{"claude-opus":{"complex":{"baselineSeconds":18.029653671896085,"candidateSeconds":6.592079501133412},"solvent":{"baselineSeconds":4.901939508039504,"candidateSeconds":2.4756328989751637}},"codex-sol":{"complex":{"baselineSeconds":18.021271244855598,"candidateSeconds":14.48307083081454},"solvent":{"baselineSeconds":4.946202134946361,"candidateSeconds":3.672599551966414}},"claude-kimi":{"complex":{"baselineSeconds":18.08766752597876,"candidateSeconds":15.215597464004532},"solvent":{"baselineSeconds":4.930829074932262,"candidateSeconds":3.098922544158995}},"claude-deepseek":{"complex":{"baselineSeconds":17.808704226044938,"candidateSeconds":11.079924100078642},"solvent":{"baselineSeconds":4.978084492962807,"candidateSeconds":3.2863868030253798}},"claude-glm":{"complex":{"baselineSeconds":18.231412621913478,"candidateSeconds":14.460858364822343},"solvent":{"baselineSeconds":5.038573903031647,"candidateSeconds":3.2549939381424338}},"claude-minimax":{"complex":{"baselineSeconds":18.20077675790526,"candidateSeconds":13.274629456922412},"solvent":{"baselineSeconds":5.043596428819001,"candidateSeconds":4.331854905001819}},"agy-neon":{"complex":{"baselineSeconds":18.157827659044415,"candidateSeconds":8.69494826393202},"solvent":{"baselineSeconds":4.92432753299363,"candidateSeconds":2.4741519580129534}},"codex-astra":{"complex":{"baselineSeconds":17.621769682038575,"candidateSeconds":13.83958215592429},"solvent":{"baselineSeconds":4.9702037770766765,"candidateSeconds":3.5624369010329247}},"exp044":{"complex":{"baselineSeconds":17.922783721238375,"candidateSeconds":7.454120972193778},"solvent":{"baselineSeconds":4.895223687868565,"candidateSeconds":2.518859446980059}}}},
+    {"name":"SHP2","edgeId":"e29_merck_shp2","atomsByLeg":{"complex":65654,"solvent":1780},"measurements":{"claude-opus":{"complex":{"baselineSeconds":31.363364612217993,"candidateSeconds":13.35104968608357},"solvent":{"baselineSeconds":6.691400382900611,"candidateSeconds":6.088512964081019}},"codex-sol":{"complex":{"baselineSeconds":31.64549027616158,"candidateSeconds":27.032272887881845},"solvent":{"baselineSeconds":6.7332215930800885,"candidateSeconds":5.416681888047606}},"claude-kimi":{"complex":{"baselineSeconds":32.04809708194807,"candidateSeconds":28.050659486092627},"solvent":{"baselineSeconds":6.736890634987503,"candidateSeconds":4.97801358695142}},"claude-deepseek":{"complex":{"baselineSeconds":31.712861196137965,"candidateSeconds":20.821838102070615},"solvent":{"baselineSeconds":6.886413505999371,"candidateSeconds":5.110890086041763}},"claude-glm":{"complex":{"baselineSeconds":32.06306771398522,"candidateSeconds":27.068046245956793},"solvent":{"baselineSeconds":6.949806450866163,"candidateSeconds":5.381919672014192}},"claude-minimax":{"complex":{"baselineSeconds":32.13202511286363,"candidateSeconds":24.1038363808766},"solvent":{"baselineSeconds":6.9531715370249,"candidateSeconds":6.231708395993337}},"agy-neon":{"complex":{"baselineSeconds":31.800507456995547,"candidateSeconds":17.839784658979625},"solvent":{"baselineSeconds":6.771802076837048,"candidateSeconds":5.704823534935713}},"codex-astra":{"complex":{"baselineSeconds":31.26948052109219,"candidateSeconds":25.73825784190558},"solvent":{"baselineSeconds":6.841844187816605,"candidateSeconds":5.7632726391311735}},"exp044":{"complex":{"baselineSeconds":31.89975677896291,"candidateSeconds":14.536216135136783},"solvent":{"baselineSeconds":6.69921092921868,"candidateSeconds":4.9264644789509475}}}},
+    {"name":"CDK8","edgeId":"e17_merck_cdk8","atomsByLeg":{"complex":95850,"solvent":1760},"measurements":{"claude-opus":{"complex":{"baselineSeconds":42.445022384868935,"candidateSeconds":14.800018325913697},"solvent":{"baselineSeconds":4.924223478883505,"candidateSeconds":2.46790238795802}},"codex-sol":{"complex":{"baselineSeconds":42.3732889839448,"candidateSeconds":37.14369530789554},"solvent":{"baselineSeconds":4.952949952101335,"candidateSeconds":3.699911236995831}},"claude-kimi":{"complex":{"baselineSeconds":41.477067227009684,"candidateSeconds":37.18577673798427},"solvent":{"baselineSeconds":4.94707123702392,"candidateSeconds":3.0879052141681314}},"claude-deepseek":{"complex":{"baselineSeconds":41.48303609690629,"candidateSeconds":31.225219996180385},"solvent":{"baselineSeconds":5.014956194907427,"candidateSeconds":3.286483672913164}},"claude-glm":{"complex":{"baselineSeconds":41.94338307110593,"candidateSeconds":38.06295946496539},"solvent":{"baselineSeconds":5.074979034019634,"candidateSeconds":3.4639363950118423}},"claude-minimax":{"complex":{"baselineSeconds":41.59069755813107,"candidateSeconds":34.01762254303321},"solvent":{"baselineSeconds":5.068511758930981,"candidateSeconds":4.329673650907353}},"agy-neon":{"complex":{"baselineSeconds":42.1870552978944,"candidateSeconds":19.910653485218063},"solvent":{"baselineSeconds":4.947050710907206,"candidateSeconds":2.4775391600560397}},"codex-astra":{"complex":{"baselineSeconds":41.180154841858894,"candidateSeconds":35.60063549503684},"solvent":{"baselineSeconds":5.005555224837735,"candidateSeconds":3.5629371779505163}},"exp044":{"complex":{"baselineSeconds":41.30515426490456,"candidateSeconds":17.247957007028162},"solvent":{"baselineSeconds":4.9217293304391205,"candidateSeconds":2.530808653216809}}}}
+  ]}
   </script>
   <script id="cost-data" type="application/json">
     {
-      "codex-sol": 28.60,
-      "claude-glm": 118.11,
-      "claude-opus": 116.38,
-      "claude-kimi": 102.22,
-      "claude-deepseek": 10.75,
-      "claude-minimax": 6.67
+      "codex-sol": {"usd": 28.60},
+      "claude-glm": {"usd": 118.11},
+      "claude-opus": {"usd": 116.38},
+      "claude-kimi": {"usd": 102.22},
+      "claude-deepseek": {"usd": 10.75},
+      "claude-minimax": {"usd": 6.67},
+      "agy-neon": {"usd": 84.13, "estimated": true},
+      "codex-astra": {"usd": 149.86}
     }
   </script>
   <script>
@@ -1138,16 +1274,20 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
       }
 
       function speed(value) {
-        return value.toFixed(3) + "×";
+        return value.toFixed(2) + "×";
       }
 
-      for (const model of models) {
+      const rankedModels = models.map(model => {
         let best = -Infinity;
         model.records = model.points.filter(([, value]) => {
           if (value <= best) return false;
           best = value;
           return true;
         });
+        return {model, best};
+      }).sort((a, b) => b.best - a.best);
+
+      for (const {model, best} of rankedModels) {
         const item = node("li");
         const button = node("button");
         button.type = "button";
@@ -1274,7 +1414,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         context.setLineDash([3, 4]);
         line(pixel, top, pixel, bottom);
         context.setLineDash([]);
-        const time = selection.hour.toFixed(3) + " h";
+        const time = selection.hour.toFixed(2) + " h";
         tooltip.replaceChildren(node("strong", time));
         const spoken = [time];
         for (const {model, point} of entries) {
@@ -1284,12 +1424,12 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
           const row = node("div", undefined, "tooltip-row");
           row.style.setProperty("--series", model.color);
           row.append(node("span", undefined, "dot"), node("span", model.name), node("b", speed(value)),
-            node("small", "@" + achievedAt.toFixed(3) + " h"));
+            node("small", "@" + achievedAt.toFixed(2) + " h"));
           tooltip.append(row);
           spoken.push(model.name + " " + speed(value));
         }
         if (focusedModel) {
-          const hint = hoveredModel ? "Click to view the full trajectory" : "Press Enter to view the full trajectory";
+          const hint = hoveredModel ? "Click to view run records" : "Press Enter to view run records";
           tooltip.append(node("div", hint, "trajectory-hint"));
           spoken.push(hint);
         }
@@ -1356,7 +1496,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
           hoveredModel = null;
           selection = {hour: model.records.at(-1)[0], model};
           draw();
-          readout.textContent = model.name + ". Press Enter to open the full trajectory.";
+          readout.textContent = model.name + ". Press Enter to open the run records.";
           return;
         }
         const direction = {ArrowLeft: -1, ArrowRight: 1}[event.key];
@@ -1370,8 +1510,8 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
       draw();
     }
 
-    function initOpusMilestones(model, explorer) {
-      const byId = id => document.getElementById("opus-" + id);
+    function initMilestones(prefix, model, explorer) {
+      const byId = id => document.getElementById(prefix + "-" + id);
       let previousBest = null;
       const points = model.points.map(([hour, speed, extra]) => {
         const record = previousBest === null || speed > previousBest;
@@ -1390,16 +1530,17 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
       const palette = getComputedStyle(plot);
       const color = property => palette.getPropertyValue(property).trim();
       const ink = color("--ink"), muted = color("--muted"), grid = color("--grid"), trace = color("--trace");
-      const min = 0.88, max = 2.95, duration = 8;
+      const min = 0.88, max = Math.max(2.95, Math.max(...points.map(point => point.speed)) + 0.25), duration = 8;
       const records = points.filter(point => point.record);
       const recordValues = records.map(point => [point.hour, point.speed]);
       let selected = null;
       let over = null;
       let axes;
 
-      const speeds = value => value.toFixed(3) + "×";
-      const hours = value => value.toFixed(3) + " h";
-      const seconds = value => value.toFixed(3) + " s";
+      const speeds = value => value.toFixed(2) + "×";
+      const hours = value => value.toFixed(2) + " h";
+      const seconds = value => value.toFixed(2) + " s";
+      const experimentName = point => point.exp ? "Experiment " + point.exp : "Initial Public evaluation";
 
       const pins = milestones.map((point, index) => {
         const button = document.createElement("button");
@@ -1446,7 +1587,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         ctx.clearRect(0, 0, width, height);
 
         const narrow = width < 820;
-        const left = narrow ? 61 : 67, right = width - 15, top = 26, bottom = height - 58;
+        const left = 67, right = width - 15, top = 26, bottom = height - 58;
         const x = hour => left + hour / duration * (right - left);
         const y = value => bottom - (value - min) / (max - min) * (bottom - top);
         const vertices = curveVertices(recordValues, x, y, duration);
@@ -1477,7 +1618,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
           ctx.fillText(value.toFixed(2) + "×", left - 8, y(value));
         }
         segment(left, bottom, right, bottom);
-        ctx.strokeStyle = "#94857c";
+        ctx.strokeStyle = color("--milestone-baseline");
         ctx.setLineDash([5, 4]);
         segment(left, y(1), right, y(1));
         ctx.setLineDash([]);
@@ -1523,7 +1664,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         const textWidth = ctx.measureText(milestone.label).width;
         const px = Math.min(x(milestone.x), right - textWidth - 6);
         const join = y(milestone.y - 0.067);
-        ctx.strokeStyle = "#9c796a";
+        ctx.strokeStyle = color("--milestone-guide");
         ctx.lineWidth = 1;
         segment(x(point.hour), y(point.speed), x(point.hour), join);
         segment(x(point.hour), join, px, join);
@@ -1544,12 +1685,12 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         tooltip.hidden = true;
         details.hidden = false;
         pins.forEach((pin, index) => pin.setAttribute("aria-pressed", String(milestones[index] === point)));
-        byId("experiment-title").textContent = point.title || "Experiment " + point.exp;
+        byId("experiment-title").textContent = point.title || experimentName(point);
         const speed = document.createElement("strong");
         speed.textContent = speeds(point.speed);
         const deviceTime = " · Baseline " + seconds(point.baseline) + " · Candidate " + seconds(point.candidate);
         const record = point.record && point.previousBest ? " (+" + speeds(point.speed - point.previousBest) + " over the previous record)" : "";
-        byId("metrics").replaceChildren("Experiment " + point.exp + " · " + hours(point.hour) + " · ", speed, record + deviceTime);
+        byId("metrics").replaceChildren(experimentName(point) + " · " + hours(point.hour) + " · ", speed, record + deviceTime);
         const repeat = point.sameSourceAt ? "Same source first tested at " + hours(point.sameSourceAt) + "." : "";
         byId("description").textContent = [repeat, point.detail].filter(Boolean).join(" ");
         const position = records.indexOf(point);
@@ -1585,7 +1726,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
           draw();
         }
         const {x, y, width, top, bottom} = axes;
-        tooltip.querySelector("strong").textContent = point.milestone?.label || "Experiment " + point.exp;
+        tooltip.querySelector("strong").textContent = point.milestone?.label || point.title || experimentName(point);
         tooltip.querySelector("span").textContent = hours(point.hour) + " · " + speeds(point.speed);
         tooltip.querySelector(".trajectory-hint").hidden = !canOpen;
         tooltip.hidden = false;
@@ -1640,29 +1781,107 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
       select(milestones[0]);
     }
 
-    function calculateHarborScores(models, data) {
-      return data.modelIds.map(id => {
-        const model = models.find(entry => entry.id === id);
-        let baseline = 0;
-        let candidate = 0;
-        for (const test of data.cases) {
-          const measurement = test.measurements[id];
-          baseline += measurement.baselineSeconds;
-          candidate += measurement.candidateSeconds;
+    function scoreTiming(candidateSeconds, baselineSeconds) {
+      return {
+        candidateSeconds,
+        score: Math.max(0, 1 - candidateSeconds / baselineSeconds),
+        speedup: baselineSeconds / candidateSeconds,
+      };
+    }
+
+    function caseRuns(data) {
+      const earlierRuns = data.earlierRuns ?? [];
+      return data.modelIds.flatMap(modelId => [
+        {modelId, measurementId: modelId, runLabel: data.runLabels?.[modelId]},
+        ...earlierRuns.filter(run => run.modelId === modelId),
+      ]);
+    }
+
+    function initPrivateMdMfu(models, runs) {
+      const data = JSON.parse(document.getElementById("private-md-mfu-data").textContent);
+      const body = document.getElementById("private-md-mfu-rows");
+      const series = new Map(runs.map(run => [run.measurementId, run]));
+      const axisMax = 25;
+      for (const [id, equivalent, fp32] of data) {
+        const run = series.get(id);
+        const model = run ? models.find(entry => entry.id === run.modelId) : null;
+        const row = body.insertRow();
+        row.dataset.model = model?.id ?? "stock";
+        if (run?.runLabel) row.dataset.run = run.runLabel;
+        if (model) row.style.setProperty("--series-color", run.color ?? model.color);
+        const label = document.createElement("th");
+        label.scope = "row";
+        label.textContent = model ? [model.name, run.runLabel].filter(Boolean).join(" ") : "Stock OpenMM 8.4.0";
+        row.append(label);
+        for (const percent of [equivalent, fp32]) {
+          const cell = row.insertCell();
+          cell.innerHTML = '<div class="mfu-track"><span class="mfu-plot" aria-hidden="true"><span class="mfu-bar"></span></span><span class="mfu-value"></span></div>';
+          cell.querySelector(".mfu-bar").style.width = (100 * percent / axisMax) + "%";
+          cell.querySelector(".mfu-value").textContent = percent.toFixed(2) + "%";
         }
-        return {model, score: Math.max(0, 1 - candidate / baseline), speedup: baseline / candidate};
+      }
+      for (const axis of document.querySelectorAll("#private-md-mfu .mfu-ticks")) {
+        for (let tick = 0; tick <= axisMax; tick += 5) {
+          const mark = document.createElement("span");
+          mark.style.left = (100 * tick / axisMax) + "%";
+          mark.textContent = tick + "%";
+          axis.append(mark);
+        }
+      }
+    }
+
+    function calculateOverallScores(models, data, baselineSeconds) {
+      return caseRuns(data).map(({modelId, measurementId, runLabel, color}) => {
+        const candidateSeconds = data.cases.reduce((sum, test) => sum + test.measurements[measurementId].candidateSeconds, 0);
+        return {
+          model: models.find(entry => entry.id === modelId),
+          runLabel,
+          color,
+          ...scoreTiming(candidateSeconds, baselineSeconds),
+        };
       }).sort((a, b) => b.score - a.score);
     }
 
-    function initHarborScores(results, icons) {
+    function renderExpertLegend(legend, references, label = reference => reference.name) {
+      for (const reference of references) {
+        const item = document.createElement("li");
+        const swatch = document.createElement("span");
+        swatch.className = "expert-reference-swatch";
+        swatch.setAttribute("aria-hidden", "true");
+        swatch.style.setProperty("--reference-color", reference.color);
+        item.append(swatch, label(reference));
+        legend.append(item);
+      }
+    }
+
+    function initOverallScores(results, icons, expertReferences, baselineSeconds) {
       const list = document.getElementById("score-bars");
       const ticks = document.getElementById("score-ticks");
-      const max = 0.6;
+      const referenceLines = document.getElementById("score-reference-lines");
+      const timingScores = expertReferences.map(reference => {
+        const systems = Object.values(reference.systems);
+        const candidateSeconds = systems.reduce((total, system) => total + system.candidateSeconds, 0);
+        return {...reference, ...scoreTiming(candidateSeconds, baselineSeconds)};
+      });
+      const max = Math.ceil(Math.max(...[...results, ...timingScores].map(result => result.score)) * 10) / 10;
+      const intervals = Math.round(max * 10);
+      ticks.style.setProperty("--score-intervals", intervals);
+      list.style.setProperty("--score-intervals", intervals);
 
-      for (const {model, score, speedup} of results) {
+      for (const reference of timingScores) {
+        const line = document.createElement("span");
+        line.className = "score-reference-line";
+        line.style.setProperty("--reference-position", 100 * reference.score / max + "%");
+        line.style.setProperty("--reference-color", reference.color);
+        referenceLines.append(line);
+      }
+      renderExpertLegend(document.getElementById("score-reference-legend"), timingScores,
+        reference => reference.name + " · " + reference.score.toFixed(2) + " (" + reference.speedup.toFixed(2) + "×)");
+
+      for (const {model, runLabel, color, score, speedup, candidateSeconds} of results) {
         const row = document.createElement("li");
         const label = document.createElement("span");
-        const icon = document.createElement("img");
+        const icon = document.createElement(icons[model.id] ? "img" : "span");
         const identity = document.createElement("span");
         const name = document.createElement("span");
         const harness = document.createElement("small");
@@ -1674,40 +1893,51 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
 
         row.className = "score-row";
         row.dataset.model = model.id;
-        row.style.setProperty("--series-color", model.color);
+        if (runLabel) row.dataset.run = runLabel;
+        row.style.setProperty("--series-color", color ?? model.color);
         row.style.setProperty("--score-width", 100 * score / max + "%");
         label.className = "score-name";
-        icon.src = icons[model.id];
-        icon.alt = "";
+        if (icons[model.id]) {
+          icon.src = icons[model.id];
+          icon.alt = "";
+        } else {
+          icon.className = "score-model-swatch";
+          icon.setAttribute("aria-hidden", "true");
+        }
         identity.className = "score-identity";
         name.className = "score-model-name";
-        name.textContent = model.name;
+        const displayName = runLabel ? model.name + " (" + runLabel + ")" : model.name;
+        name.textContent = displayName;
         harness.className = "score-harness";
-        harness.textContent = model.id === "codex-sol" ? "Codex" : "Claude Code";
+        harness.textContent = model.harness || (model.id === "codex-sol" ? "Codex" : "Claude Code");
         identity.append(name, harness);
         label.append(icon, identity);
         track.className = "score-track";
         bar.className = "score-bar";
         bar.tabIndex = 0;
         bar.setAttribute("role", "img");
-        const speedupLabel = "Overall speedup " + speedup.toFixed(3) + "×";
-        bar.setAttribute("aria-label", model.name + " · " + speedupLabel);
+        const details = [
+          "Overall speedup " + speedup.toFixed(2) + "×",
+          "Shared baseline " + baselineSeconds.toFixed(2) + " s",
+          "Measured optimized time " + candidateSeconds.toFixed(2) + " s",
+        ];
+        bar.setAttribute("aria-label", [displayName, ...details].join(" · "));
         tooltip.className = "tooltip score-tooltip number";
-        tooltip.textContent = speedupLabel;
+        tooltip.textContent = details.join("\n");
         tooltip.setAttribute("aria-hidden", "true");
         value.className = "score-value";
         valueLabel.className = "sr-only";
-        valueLabel.textContent = "Harbor score ";
-        value.append(valueLabel, score.toFixed(4));
+        valueLabel.textContent = "Overall score ";
+        value.append(valueLabel, score.toFixed(2));
         track.append(bar, value, tooltip);
         row.append(label, track);
         list.append(row);
       }
 
-      for (let tick = 0; tick <= 6; tick += 1) {
+      for (let tick = 0; tick <= intervals; tick += 1) {
         const label = document.createElement("span");
-        label.textContent = (tick * max / 6).toFixed(1);
-        label.style.setProperty("--score-tick", 100 * tick / 6 + "%");
+        label.textContent = (tick / 10).toFixed(2);
+        label.style.setProperty("--score-tick", 100 * tick / intervals + "%");
         ticks.append(label);
       }
     }
@@ -1720,6 +1950,8 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         "claude-kimi": {short: "Kimi K3", wide: [-26, -20], compact: [-13, -20]},
         "claude-opus": {short: "Opus 5.5", wide: [-26, -27], compact: [-13, -14]},
         "claude-glm": {short: "GLM‑5.3", wide: [-26, 15], compact: [-10, 15]},
+        "agy-neon": {short: "Gemini 8h", wide: [-27, -27], compact: [-14, -18]},
+        "codex-astra": {short: "Astra", wide: [-27, -27], compact: [-14, -18]},
       };
       const plot = document.getElementById("cost-plot");
       const chart = document.getElementById("cost-chart");
@@ -1728,10 +1960,13 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
       const ctx = chart.getContext("2d");
       const styles = getComputedStyle(plot);
       const color = name => styles.getPropertyValue("--cost-" + name).trim();
-      const points = results.filter(({model}) => costs[model.id] > 0)
-        .map(result => ({...result, usd: costs[result.model.id], ...labels[result.model.id]}))
+      const points = results.filter(({model}) => costs[model.id]?.usd > 0)
+        .map(result => ({...result, ...costs[result.model.id], ...labels[result.model.id]}))
         .sort((a, b) => a.usd - b.usd || b.score - a.score);
       if (!points.length || !ctx) return;
+      const minCost = Math.min(5, points[0].usd);
+      const maxCost = Math.max(160, Math.ceil(points.at(-1).usd * 1.12 / 25) * 25);
+      const scoreTicks = Math.max(6, Math.ceil(Math.max(...points.map(point => point.score)) * 10));
       let best = -Infinity;
       const frontier = new Set(points.filter(point => {
         if (point.score <= best) return false;
@@ -1745,14 +1980,23 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         button.type = "button";
         button.className = "cost-point";
         button.dataset.model = point.model.id;
+        button.style.setProperty("--series-color", point.model.color);
         button.toggleAttribute("data-frontier", frontier.has(point));
         button.setAttribute("aria-pressed", "false");
-        const summary = point.model.name + " · US$" + point.usd.toFixed(2) + " · Harbor score " +
-          point.score.toFixed(4) + (frontier.has(point) ? " · Pareto frontier" : "");
+        const name = point.runLabel ? point.model.name + " (" + point.runLabel + ")" : point.model.name;
+        const summary = name + (point.estimated ? " · Estimated API cost US$" : " · US$") +
+          point.usd.toFixed(2) + " · Overall score " +
+          point.score.toFixed(2) + (frontier.has(point) ? " · Pareto frontier" : "");
         button.setAttribute("aria-label", summary);
-        const icon = document.createElement("img");
-        icon.src = icons[point.model.id];
-        icon.alt = "";
+        const iconSource = icons[point.model.id];
+        const icon = document.createElement(iconSource ? "img" : "span");
+        if (iconSource) {
+          icon.src = iconSource;
+          icon.alt = "";
+        } else {
+          icon.className = "cost-model-swatch";
+          icon.setAttribute("aria-hidden", "true");
+        }
         button.append(icon);
         button.addEventListener("click", () => {
           const wasSelected = selected === button;
@@ -1768,12 +2012,12 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         label.setAttribute("aria-hidden", "true");
         const full = document.createElement("strong");
         full.className = "full-name";
-        full.textContent = point.model.name;
+        full.textContent = name;
         const short = document.createElement("strong");
         short.className = "compact-name";
         short.textContent = point.short || point.model.name;
         const values = document.createElement("span");
-        values.textContent = "$" + point.usd.toFixed(2) + " · " + point.score.toFixed(4);
+        values.textContent = (point.estimated ? "≈$" : "$") + point.usd.toFixed(2) + " · " + point.score.toFixed(2);
         label.append(full, short, values);
         layer.append(button, label);
         return {point, button, label};
@@ -1801,15 +2045,16 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         plot.classList.toggle("is-compact", compact);
         const left = compact ? 44 : 64, right = width - (compact ? 15 : 30);
         const top = 36, bottom = height - 58;
-        const x = usd => left + Math.log(usd / 5) / Math.log(160 / 5) * (right - left);
-        const y = score => bottom - score / 0.6 * (bottom - top);
+        const x = usd => left + Math.log(usd / minCost) / Math.log(maxCost / minCost) * (right - left);
+        const y = score => bottom - score / (scoreTicks / 10) * (bottom - top);
         const winners = [...frontier];
         const start = winners[0], end = winners.at(-1);
 
         ctx.beginPath();
-        ctx.moveTo(x(start.usd), bottom);
+        ctx.moveTo(left, bottom);
         for (const point of winners) ctx.lineTo(x(point.usd), y(point.score));
-        ctx.lineTo(x(end.usd), bottom);
+        ctx.lineTo(right, top);
+        ctx.lineTo(right, bottom);
         ctx.closePath();
         ctx.fillStyle = color("frontier-fill");
         ctx.fill();
@@ -1820,10 +2065,10 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         ctx.textBaseline = "middle";
         ctx.lineWidth = 1;
         ctx.textAlign = "right";
-        for (let tick = 0; tick <= 6; tick += 1) {
+        for (let tick = 0; tick <= scoreTicks; tick += 1) {
           const score = tick / 10;
           line(left, y(score), right, y(score));
-          ctx.fillText(score.toFixed(1), left - 9, y(score));
+          ctx.fillText(score.toFixed(2), left - 9, y(score));
         }
         ctx.textAlign = "center";
         for (const usd of compact ? [5, 10, 20, 50, 100] : [5, 10, 20, 50, 100, 150]) {
@@ -1833,15 +2078,22 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         ctx.strokeStyle = color("guide");
         line(left, bottom, right, bottom);
         ctx.textAlign = "left";
-        ctx.fillText("Harbor score", left, top - 17);
+        ctx.fillText("Overall score", left, top - 17);
         ctx.textAlign = "right";
         ctx.fillText("API cost (USD, log scale)", right, bottom + 40);
+
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = color("frontier");
+        ctx.save();
+        ctx.globalAlpha = 0.72;
+        ctx.setLineDash([5, 6]);
+        line(left, bottom, x(start.usd), y(start.score));
+        line(x(end.usd), y(end.score), right, top);
+        ctx.restore();
 
         ctx.beginPath();
         ctx.moveTo(x(start.usd), y(start.score));
         for (const point of winners.slice(1)) ctx.lineTo(x(point.usd), y(point.score));
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = color("frontier");
         ctx.stroke();
 
         for (const {point, button, label} of marks) {
@@ -1861,7 +2113,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
       draw();
     }
 
-    function initCaseSpeedups(section, models, data, prefix = "") {
+    function initCaseSpeedups(section, models, data, runs, prefix = "") {
       const byId = id => document.getElementById(prefix + id);
       const legend = byId("case-models");
       const groups = byId("case-groups");
@@ -1871,27 +2123,43 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
       const scroll = byId("case-scroll");
       const tooltip = byId("case-tooltip");
       const cells = [...tooltip.querySelectorAll("td")];
-      const max = 3.19;
-      const series = data.modelIds.map(id => models.find(model => model.id === id));
+      const series = runs.map(({modelId, measurementId, runLabel, color}) => {
+        const model = models.find(entry => entry.id === modelId);
+        const recordId = data.measurementIdsByRun?.[measurementId] ?? measurementId;
+        return {...model, measurementId: recordId, runLabel, color: color ?? model.color};
+      });
       const legs = data.legs ?? [];
+      const systems = data.cases.map(test => {
+        const baselineRuns = data.modelIds.map(id => test.measurements[id]);
+        const baselineSeconds = average(baselineRuns.map(run => totalSeconds(run, "baselineSeconds")));
+        const candidateRuns = series.map(({measurementId}) => test.measurements[measurementId]);
+        const shortestTime = Math.min(...candidateRuns.map(run => totalSeconds(run, "candidateSeconds")));
+        return {test, baselineRuns, baselineSeconds, candidateRuns, shortestTime};
+      });
+      const peakDisplayed = Math.max(...systems.map(({baselineSeconds, shortestTime}) => baselineSeconds / shortestTime));
+      const max = Math.max(3.19, (Math.ceil(peakDisplayed * 2) / 2) + 0.19);
       const nsPerSample = data.steps * data.timestepFs / 1e6 * (legs.length || 1);
       const repairedModels = new Set(data.repairedModels);
-      const displayName = model => model.name + (repairedModels.has(model.id) ? " (repaired)" : "");
+      const displayName = model => model.runLabel ? model.name + " (" + model.runLabel + ")" : model.name;
       section.style.setProperty("--case-count", data.cases.length);
       const hidden = new Set();
-      const barsByModel = new Map(series.map(model => [model.id, []]));
+      const barsByRun = new Map(series.map(({measurementId}) => [measurementId, []]));
       const details = new Map();
       const whole = new Intl.NumberFormat("en-US");
       const thousands = new Intl.NumberFormat("en-US", {maximumFractionDigits: 1});
-      const throughput = new Intl.NumberFormat("en-US", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+      const throughput = new Intl.NumberFormat("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
       const percent = new Intl.NumberFormat("en-US", {
-        style: "percent", signDisplay: "exceptZero", minimumFractionDigits: 1, maximumFractionDigits: 1,
+        style: "percent", signDisplay: "exceptZero", minimumFractionDigits: 2, maximumFractionDigits: 2,
       });
       let tooltipBar = null;
       let pinned = false;
 
       function average(values) {
         return values.reduce((sum, value) => sum + value, 0) / values.length;
+      }
+
+      function totalSeconds(run, field) {
+        return legs.length ? legs.reduce((sum, leg) => sum + run[leg][field], 0) : run[field];
       }
 
       function describeAtoms(test, compact = false) {
@@ -1901,7 +2169,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
       }
 
       function timeCells(baseline, candidate) {
-        return [baseline.toFixed(3), candidate.toFixed(3), percent.format(candidate / baseline - 1)];
+        return [baseline.toFixed(2), candidate.toFixed(2), percent.format(candidate / baseline - 1)];
       }
 
       function makeElement(tag, className, text) {
@@ -1913,6 +2181,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
 
       function applySeries(element, model) {
         element.dataset.model = model.id;
+        if (model.runLabel) element.dataset.run = model.runLabel;
         element.style.setProperty("--series-color", model.color);
       }
 
@@ -1946,7 +2215,7 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         tooltipBar = bar;
         const {model, test, speed, run, baseline} = details.get(bar);
         byId("case-tooltip-title").textContent = displayName(model) + " · " + test.name;
-        byId("case-tooltip-meta").textContent = describeAtoms(test) + " · " + speed.toFixed(3) + "× speedup";
+        byId("case-tooltip-meta").textContent = describeAtoms(test) + " · " + speed.toFixed(2) + "× speedup";
         const values = [
           ...legs.flatMap(leg => timeCells(baseline.byLeg[leg], run.byLeg[leg].candidateSeconds)),
           ...timeCells(baseline.seconds, run.candidateSeconds),
@@ -1956,15 +2225,43 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         ];
         cells.forEach((cell, index) => { cell.textContent = values[index]; });
         const protocol =
-          "Baseline averages " + series.length + " run medians · " +
+          "Baseline averages " + data.modelIds.length + " run medians · " +
           whole.format(data.steps) + " steps per sample · " + data.samples + " samples per build";
-        byId("case-tooltip-note").textContent = legs.length
-          ? "Mean baseline from " + series.length + " runs per leg. Each leg uses " + whole.format(data.steps) +
+        const method = legs.length
+          ? "Mean baseline from " + data.modelIds.length + " runs per leg. Each leg uses " + whole.format(data.steps) +
             " steps per sample and " + data.samples + " samples per build. Throughput sums both legs per replica."
           : protocol;
+        const repair = repairedModels.has(model.id) ? " This candidate used a repaired build." : "";
+        byId("case-tooltip-note").textContent = method + repair;
         tooltip.hidden = false;
         bar.setAttribute("aria-describedby", tooltip.id);
         positionTooltip();
+      }
+
+      function addTimingMark(group, mark, timing) {
+        details.set(mark, timing);
+        mark.addEventListener("pointerenter", event => {
+          if (event.pointerType !== "touch" && !pinned) showTooltip(mark);
+        });
+        mark.addEventListener("pointerleave", () => {
+          if (!pinned && tooltipBar === mark && !mark.matches(":focus-visible")) hideTooltip();
+        });
+        mark.addEventListener("focus", () => {
+          if (!mark.matches(":focus-visible")) return;
+          pinned = false;
+          showTooltip(mark);
+        });
+        mark.addEventListener("blur", () => {
+          if (!pinned && tooltipBar === mark) hideTooltip();
+        });
+        mark.addEventListener("click", () => {
+          if (pinned && tooltipBar === mark) hideTooltip();
+          else {
+            pinned = true;
+            showTooltip(mark);
+          }
+        });
+        group.append(mark);
       }
 
       for (const model of series) {
@@ -1974,76 +2271,50 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
         applySeries(button, model);
         button.append(makeElement("span", "case-swatch"), document.createTextNode(displayName(model)));
         button.addEventListener("click", () => {
-          const visible = hidden.has(model.id);
-          if (visible) hidden.delete(model.id);
-          else hidden.add(model.id);
+          const {measurementId} = model;
+          const visible = hidden.has(measurementId);
+          if (visible) hidden.delete(measurementId);
+          else hidden.add(measurementId);
           button.setAttribute("aria-pressed", String(visible));
-          for (const bar of barsByModel.get(model.id)) bar.hidden = !visible;
+          for (const bar of barsByRun.get(measurementId)) bar.hidden = !visible;
           byId("case-empty").hidden = hidden.size !== series.length;
           hideTooltip();
         });
         legend.append(button);
       }
 
-      for (let value = 0; value <= 3; value += 0.5) {
+      for (let value = 0; value <= max - 0.1; value += 0.5) {
         const guide = makeElement("div", "case-guide");
         guide.style.bottom = 100 * value / max + "%";
-        guide.append(makeElement("span", null, value.toFixed(1) + "×"));
+        guide.append(makeElement("span", null, value.toFixed(2) + "×"));
         guides.append(guide);
       }
 
-      for (const test of data.cases) {
+      for (const {test, baselineRuns, baselineSeconds, candidateRuns, shortestTime} of systems) {
         const group = makeElement("div", "case-group");
         group.setAttribute("role", "group");
         group.setAttribute("aria-label", test.name + ", " + describeAtoms(test));
-        const measurements = series.map(({id}) => {
-          const record = test.measurements[id];
-          if (!legs.length) return record;
-          const baselineSeconds = legs.reduce((sum, leg) => sum + record[leg].baselineSeconds, 0);
-          const candidateSeconds = legs.reduce((sum, leg) => sum + record[leg].candidateSeconds, 0);
-          return {baselineSeconds, candidateSeconds, candidateThroughput: nsPerSample * 86400 / candidateSeconds, byLeg: record};
-        });
-        const baselineSeconds = average(measurements.map(run => run.baselineSeconds));
         const baseline = {
           seconds: baselineSeconds,
           throughput: nsPerSample * 86400 / baselineSeconds,
-          byLeg: Object.fromEntries(legs.map(leg => [leg, average(measurements.map(run => run.byLeg[leg].baselineSeconds))])),
+          byLeg: Object.fromEntries(legs.map(leg => [leg, average(baselineRuns.map(run => run[leg].baselineSeconds))])),
         };
-        const shortestTime = Math.min(...measurements.map(run => run.candidateSeconds));
         for (const [index, model] of series.entries()) {
-          const run = measurements[index];
+          const record = candidateRuns[index];
+          const candidateSeconds = totalSeconds(record, "candidateSeconds");
+          const run = legs.length
+            ? {candidateSeconds, candidateThroughput: nsPerSample * 86400 / candidateSeconds, byLeg: record}
+            : record;
           const speed = baseline.seconds / run.candidateSeconds;
           const bar = makeElement("button", "case-bar");
           bar.type = "button";
           applySeries(bar, model);
           bar.style.setProperty("--bar-height", 100 * speed / max + "%");
-          bar.setAttribute("aria-label", displayName(model) + ", " + test.name + ", " + speed.toFixed(3) + "× speedup");
+          bar.setAttribute("aria-label", displayName(model) + ", " + test.name + ", " + speed.toFixed(2) + "× speedup");
           if (run.candidateSeconds === shortestTime) bar.classList.add("is-best");
-          bar.append(makeElement("span", "case-bar-value", speed.toFixed(3)));
-          details.set(bar, {model, test, speed, run, baseline});
-          barsByModel.get(model.id).push(bar);
-          bar.addEventListener("pointerenter", event => {
-            if (event.pointerType !== "touch" && !pinned) showTooltip(bar);
-          });
-          bar.addEventListener("pointerleave", () => {
-            if (!pinned && tooltipBar === bar && !bar.matches(":focus-visible")) hideTooltip();
-          });
-          bar.addEventListener("focus", () => {
-            if (!bar.matches(":focus-visible")) return;
-            pinned = false;
-            showTooltip(bar);
-          });
-          bar.addEventListener("blur", () => {
-            if (!pinned && tooltipBar === bar) hideTooltip();
-          });
-          bar.addEventListener("click", () => {
-            if (pinned && tooltipBar === bar) hideTooltip();
-            else {
-              pinned = true;
-              showTooltip(bar);
-            }
-          });
-          group.append(bar);
+          bar.append(makeElement("span", "case-bar-value", speed.toFixed(2)));
+          barsByRun.get(model.measurementId).push(bar);
+          addTimingMark(group, bar, {model, test, speed, run, baseline});
         }
         groups.append(group);
         const label = makeElement("div");
@@ -2065,17 +2336,29 @@ harbor run -t '1w23sss/openmm-cuda-opt@1' \
     const models = JSON.parse(document.getElementById("trace-data").textContent);
     const caseData = JSON.parse(document.getElementById("case-data").textContent);
     const scoreIcons = JSON.parse(document.getElementById("score-icons").textContent);
-    const harborScores = calculateHarborScores(models, caseData);
+    scoreIcons["codex-astra"] = scoreIcons["codex-sol"];
+    const overallBaselineSeconds = 12.4;
+    const overallScores = calculateOverallScores(models, caseData, overallBaselineSeconds);
+    const bestPrivate = overallScores[0];
+    document.getElementById("hero-private-speedup").textContent = bestPrivate.speedup.toFixed(0) + "×";
+    document.getElementById("hero-private-model").textContent = [bestPrivate.model.name, bestPrivate.runLabel].filter(Boolean).join(" · ");
     const traceExplorer = typeof initOpenMMTraceExplorer === "function" && window.openmmTrajectoryIndex
       ? initOpenMMTraceExplorer(models) : null;
     initComparison(models, traceExplorer);
-    if (typeof initOpenMMAnalysis === "function") initOpenMMAnalysis(models, traceExplorer);
-    initOpusMilestones(models.find(model => model.id === "claude-opus"), traceExplorer);
-    initHarborScores(harborScores, scoreIcons);
-    initCostScore(harborScores, JSON.parse(document.getElementById("cost-data").textContent), scoreIcons);
-    initCaseSpeedups(document.getElementById("case-speedups"), models, caseData);
+    if (typeof initOpenMMAnalysis === "function") {
+      const analysisModels = caseData.modelIds.map(id => models.find(model => model.id === id));
+      initOpenMMAnalysis(analysisModels, traceExplorer);
+    }
+    initMilestones("opus", models.find(model => model.id === "claude-opus"), traceExplorer);
+    initMilestones("gemini", models.find(model => model.id === "agy-neon"), traceExplorer);
+    initOverallScores(overallScores, scoreIcons, caseData.expertReferences ?? [], overallBaselineSeconds);
+    const originalScores = overallScores.filter(({runLabel}) => !runLabel || runLabel === "8h");
+    initCostScore(originalScores, JSON.parse(document.getElementById("cost-data").textContent), scoreIcons);
+    const privateTestRuns = caseRuns(caseData);
+    initCaseSpeedups(document.getElementById("case-speedups"), models, caseData, privateTestRuns);
+    initPrivateMdMfu(models, privateTestRuns);
     initCaseSpeedups(document.getElementById("rbfe-speedups"), models,
-      JSON.parse(document.getElementById("rbfe-data").textContent), "rbfe-");
+      JSON.parse(document.getElementById("rbfe-data").textContent), privateTestRuns, "rbfe-");
 
     const copyRun = document.getElementById("copy-run-command");
     copyRun.addEventListener("click", async () => {

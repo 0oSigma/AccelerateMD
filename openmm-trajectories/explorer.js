@@ -23,7 +23,7 @@ function initOpenMMTraceExplorer(models) {
     "Inspect/other": ["查阅", "Inspect"], Test: ["测试", "Test"], Profile: ["Profile", "Profile"],
     "Wait/poll": ["等待 / 查询", "Wait / poll"], Implement: ["实现", "Implement"], Repair: ["修复", "Repair"],
     Refine: ["调优", "Refine"], Revert: ["回退", "Revert"],
-    "Retain/submit": ["留存 / 提交", "Retain / submit"], Coordinate: ["协作", "Coordinate"],
+    "Retain/submit": ["留存 / 提交", "Retain / submit"], Coordinate: ["协作", "Coordinate"], Plan: ["计划", "Plan"],
   };
   const modeNames = {
     "full-public": ["全套 Public", "Full Public suite"], "single-case": ["单案例计时", "Single-system timing"],
@@ -63,8 +63,12 @@ function initOpenMMTraceExplorer(models) {
       .map(part => String(part).padStart(2, "0")).join(":");
   }
 
+  function eventTime(event) {
+    return (event.approximateTime ? "≈" : "") + elapsed(event.hour);
+  }
+
   function speed(value) {
-    return value.toFixed(3) + "×";
+    return value.toFixed(2) + "×";
   }
 
   function loadHour(model, number) {
@@ -93,19 +97,19 @@ function initOpenMMTraceExplorer(models) {
   function loadModel(id) {
     if (modelRounds.has(id)) return Promise.resolve(modelRounds.get(id));
     return Promise.all(Array.from({length: 8}, (_, i) => loadHour(id, i))).then(chunks => {
-      const rounds = groupRounds(chunks.flat());
+      const rounds = groupRounds(chunks.flat(), id === "agy-neon");
       modelRounds.set(id, rounds);
       return rounds;
     });
   }
 
-  function groupRounds(events) {
+  function groupRounds(events, mergeAdjacentTools) {
     const rounds = [];
     let start = 0;
     let batchStart = null;
     events.forEach((event, index) => {
       if (event.type === "tool") {
-        batchStart ??= event;
+        if (!batchStart || (!mergeAdjacentTools && event.batch !== batchStart.batch)) batchStart = event;
         toolBatches.set(event, batchStart);
         return;
       }
@@ -208,8 +212,8 @@ function initOpenMMTraceExplorer(models) {
     card.append(node("h4", headline));
     if (point && topic) card.append(node("p", topic));
     if (Number.isFinite(result.baseline_seconds) && Number.isFinite(result.candidate_seconds)) {
-      card.append(node("p", text("基线 ", "Baseline ") + result.baseline_seconds.toFixed(3)
-        + text(" s · 候选 ", " s · Candidate ") + result.candidate_seconds.toFixed(3) + " s"));
+      card.append(node("p", text("基线 ", "Baseline ") + result.baseline_seconds.toFixed(2)
+        + text(" s · 候选 ", " s · Candidate ") + result.candidate_seconds.toFixed(2) + " s"));
     }
     const description = point?.detail || point?.artifact?.summary || result.failure;
     if (description && description !== topic) card.append(node("p", description));
@@ -239,17 +243,19 @@ function initOpenMMTraceExplorer(models) {
     }));
   }
 
-  function timelineEntry(hour) {
+  function timelineEntry(event) {
     const row = node("li", null, "tx-event");
-    const clock = node("time", elapsed(hour), "tx-time");
-    clock.title = text("运行开始后的时间", "Time since the start of the run");
+    const clock = node("time", eventTime(event), "tx-time");
+    clock.title = event.approximateTime
+      ? text("运行开始后的估算时间", "Estimated time since the start of the run")
+      : text("运行开始后的时间", "Time since the start of the run");
     const content = node("article", null, "tx-event-content");
     row.append(clock, content);
     return {row, content};
   }
 
   function renderEvent(event) {
-    const {row, content} = timelineEntry(event.hour);
+    const {row, content} = timelineEntry(event);
     row.dataset.type = event.type;
     const group = eventGroup(event);
     const colors = {profile: "#5480a3", test: "#417b67", edit: "#b56f51", message: "#6b7398"};
@@ -260,7 +266,10 @@ function initOpenMMTraceExplorer(models) {
       : (named(actionNames, event.action) || event.action || text("工具调用", "Tool call")) + " · " + event.label;
     const ref = event.type === "judge" ? event.id.slice(0, 10)
       : event.thread ? event.ref.split(" · ").slice(0, 2).join(" · ") : "Step " + event.ref.split(" · ")[0];
-    meta.append(node("strong", label), node("span", ref));
+    const status = event.state === "ERROR" ? text(" · 工具报错", " · Tool error")
+      : event.state === "ACTIVE" ? text(" · 未记录完成", " · No completion recorded")
+      : event.taskInstruction ? text(" · 任务文件", " · Task file") : "";
+    meta.append(node("strong", label), node("span", ref + status));
     content.append(meta);
     if (event.type === "message") messageBody(content, event);
     else if (event.type === "tool") toolBody(content, event);
@@ -269,7 +278,7 @@ function initOpenMMTraceExplorer(models) {
   }
 
   function renderToolBatch(events) {
-    const {row, content} = timelineEntry(events[0].hour);
+    const {row, content} = timelineEntry(events[0]);
     row.classList.add("tx-tool-batch");
     const actions = [...new Set(events.map(event => named(actionNames, event.action) || event.label))];
     const details = disclosure(null, expanded => {
@@ -283,8 +292,8 @@ function initOpenMMTraceExplorer(models) {
     const callLabel = text(" 次工具调用", count === 1 ? " tool call" : " tool calls");
     summary.append(node("strong", count + callLabel),
       node("span", actions.join(text("、", ", ")), "tx-tool-actions"));
-    const end = elapsed(events.at(-1).hour);
-    if (end !== elapsed(events[0].hour)) summary.append(node("time", text("至 ", "to ") + end, "tx-tool-end"));
+    const end = eventTime(events.at(-1));
+    if (end !== eventTime(events[0])) summary.append(node("time", text("至 ", "to ") + end, "tx-tool-end"));
     content.append(details);
     return row;
   }
@@ -294,8 +303,8 @@ function initOpenMMTraceExplorer(models) {
     const header = node("div", null, "tx-round-head");
     const title = round.number ? text("第 " + round.number + " 轮", "Round " + round.number)
       : text("末段记录", "Final events");
-    const start = elapsed(round.events[0].hour);
-    const end = elapsed(round.events.at(-1).hour);
+    const start = eventTime(round.events[0]);
+    const end = eventTime(round.events.at(-1));
     const range = start === end ? start : start + "–" + end;
     header.append(node("h3", title), node("span", range, "tx-round-time"));
     if (round.result) {
@@ -327,7 +336,7 @@ function initOpenMMTraceExplorer(models) {
       searchText.set(event, [
         elapsed(event.hour), event.label, event.action, event.text, event.desc, event.input, event.output,
         event.ref, event.id, point?.title, point?.experiment, point?.artifact?.name, point?.artifact?.summary,
-        point?.speedup.toFixed(3), event.result && JSON.stringify(event.result),
+        point?.speedup.toFixed(2), event.result && JSON.stringify(event.result),
       ].filter(Boolean).join("\n").toLowerCase());
     }
     return searchText.get(event);
@@ -336,9 +345,11 @@ function initOpenMMTraceExplorer(models) {
   function render() {
     if (!activeRounds) return;
     const words = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const type = kind.value;
+    const directType = type === "judge" || type === "tool";
     const matches = event =>
       (hour.value === "all" || Math.floor(event.hour) === Number(hour.value)) &&
-      (kind.value === "all" || (kind.value === "judge" ? event.type === "judge" : eventGroup(event) === kind.value)) &&
+      (type === "all" || (directType ? event.type : eventGroup(event)) === type) &&
       words.every(word => searchable(event).includes(word));
     const filtered = words.length || hour.value !== "all" || kind.value !== "all";
     const rounds = activeRounds.map(round => ({round, events: filtered ? round.events.filter(matches) : round.events}))
@@ -386,6 +397,26 @@ function initOpenMMTraceExplorer(models) {
     page = 1;
   }
 
+  function renderScope() {
+    const scope = byId("scope");
+    if (!scope) return;
+    const scopeType = models.find(model => model.id === chosen)?.trajectoryScope;
+    scope.hidden = !scopeType;
+    if (scopeType === "interpolated") {
+      scope.textContent = text(
+        "Public 评测使用回传时间。标有 ≈ 的消息和工具调用按日志顺序及命令时间估算。启动输入来自任务文件。工具详情显示原始日志记录的参数与输出。",
+        "Public evaluations use result arrival times. Times marked ≈ are estimated from the log order and command timestamps. The initial input comes from the task file. Tool details show the parameters and outputs recorded in the log.");
+      return;
+    }
+    if (scopeType !== "public") return;
+    scope.replaceChildren(text("此时间线包含全部 Public 请求。", "This timeline contains all Public requests. "));
+    for (const origin of index[chosen].origins) {
+      const link = node("a", text("原生 Agent 日志", "Native agent log"));
+      link.href = origin.url;
+      scope.append(" ", link);
+    }
+  }
+
   async function open(modelId, trigger) {
     const model = models.find(entry => entry.id === modelId);
     if (!model || !index[modelId]) return;
@@ -404,6 +435,7 @@ function initOpenMMTraceExplorer(models) {
     byId("peak").textContent = speed(Math.max(...data.points.map(point => point.speedup)));
     byId("rounds").textContent = String(data.points.length);
     byId("events").textContent = data.events.toLocaleString(document.documentElement.lang);
+    renderScope();
     list.replaceChildren();
     byId("message").textContent = text("正在载入 8 小时轨迹…", "Loading the eight-hour trajectory…");
     byId("message").hidden = false;
@@ -446,7 +478,10 @@ function initOpenMMTraceExplorer(models) {
   translateHours();
   document.addEventListener("openmm-language-change", () => {
     translateHours();
-    if (dialog.open) render();
+    if (dialog.open) {
+      renderScope();
+      render();
+    }
   });
   byId("close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => { opener?.focus({preventScroll: true}); });

@@ -14,7 +14,7 @@ What we can evaluate is what we can optimize. This benchmark gives us a well-def
 
 ## News
 
-- **Dec 1, 2026** · **Gemini 4 Neon** joins the leaderboard, bringing the total to eight models. It ranks first among the 8-hour runs with a **2.73×** speedup over stock OpenMM, ahead of **Claude Opus 5.5 (2.08×)**. After extending optimization to 20 hours on a single NVIDIA GeForce RTX 5090, Gemini 4 Neon reached **2.99×**, essentially matching the **3.00×** timing reference from NVIDIA’s expert-tuned cuPotential build without Prolate.
+- <img src="https://img.shields.io/badge/UPDATE-0891B2?style=flat-square" alt="UPDATE" height="18"> **Dec 1, 2026** · **Gemini 4 Neon** joins the leaderboard, bringing the total to eight models. It ranks first among the 8-hour runs with a **2.73×** speedup over stock OpenMM, ahead of **Claude Opus 5.5 (2.08×)**. After extending optimization to 20 hours on a single NVIDIA GeForce RTX 5090, Gemini 4 Neon reached **2.99×**, essentially matching the **3.00×** timing reference from NVIDIA’s expert-tuned cuPotential build without Prolate.
 
 ## How a run works
 

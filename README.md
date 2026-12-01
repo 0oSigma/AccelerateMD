@@ -10,7 +10,11 @@
 
 AccelerateMD compares eight models on the task of optimizing molecular dynamics in OpenMM 8.4.0. The original runs gave each agent eight hours on a single NVIDIA GeForce RTX 5090 in a Docker sandbox. Gemini 4 Neon reached a 2.73× overall speedup over stock OpenMM at eight hours and 2.99× at 20 hours across six test systems.
 
-This benchmark gives us a well-defined starting point for exploring how agents could accelerate scientific computing and shorten research iteration cycles. It also lets us investigate where recursive self-improvement (RSI) might be useful in scientific computing.
+What we can evaluate is what we can optimize. This benchmark gives us a well-defined starting point for exploring how agents could accelerate scientific computing and shorten research iteration cycles. It also lets us investigate where recursive self-improvement (RSI) might be useful in scientific computing.
+
+## News
+
+- **Dec 1, 2026** · **Gemini 4 Neon** joins the leaderboard, bringing the total to eight models. It ranks first among the 8-hour runs with a **2.73×** speedup over stock OpenMM, ahead of **Claude Opus 5.5 (2.08×)**. After extending optimization to 20 hours on a single NVIDIA GeForce RTX 5090, Gemini 4 Neon reached **2.99×**, essentially matching the **3.00×** timing reference from NVIDIA’s expert-tuned cuPotential build without Prolate.
 
 ## How a run works
 
@@ -24,23 +28,27 @@ Agent optimization and final evaluation run in separate, isolated sandboxes. Dur
 
 [![Overall Score by model and run, led by Gemini 4 Neon at 20 hours](assets/leaderboard.png)](https://0osigma.github.io/AccelerateMD/#harbor-scores "Open the interactive leaderboard")
 
-Overall Score is `max(0, 1 − optimized total / baseline total)` across the six private test systems, using a shared 12.40-second stock OpenMM baseline. The dashed lines show RTX 5090 timing references for NVIDIA cuPotential. The build without Prolate reached 3.00× and passed the accuracy checks on five of six systems. The build with Prolate failed the accuracy checks on all six.
+**One RTX 5090, 20 hours, $200. Gemini 4 Neon brought OpenMM close to the speed of NVIDIA’s expert-optimized implementation!** Across six timed Private MD tests, Gemini improved from 2.73× at 8 hours to **2.99×** at 20 hours, nearly matching the **3.00×** from the cuPotential build that also retains OpenMM’s original Ewald splitting.
 
 ### Speedup by Private Test System
 
 [![Grouped speedup bars for nine runs across the six private molecular dynamics test systems](assets/private-system-speedups.png)](https://0osigma.github.io/AccelerateMD/#case-speedups "Open the interactive private test system chart")
 
+[![Stock-equivalent MFU and true FP32 MFU across the six private molecular dynamics test systems](assets/private-md-mfu.png)](https://0osigma.github.io/AccelerateMD/#private-md-mfu "Open the private test system MFU chart")
+
 ### Speedup by RBFE Test System
 
 [![Grouped speedup bars for nine runs across four RBFE systems using cumulative complex and solvent runtimes](assets/rbfe-system-speedups.png)](https://0osigma.github.io/AccelerateMD/#rbfe-speedups "Open the interactive RBFE chart")
-
-These tests measure production sampling in OpenFE relative binding free energy (RBFE) calculations. Speedup is the mean stock runtime divided by the optimized runtime, using the sum of the complex and solvent legs with 11 replicas per leg. The benefit of a molecular dynamics optimization depends on whether the optimized code path runs in the relative binding free energy perturbation tests and on its share of total runtime.
 
 ## Agent trajectory explorer
 
 ### Watch a run
 
 [![Best Public speedup over eight hours for eight models](assets/agent-trajectories.png)](https://0osigma.github.io/AccelerateMD/#optimization-trajectories "Open the interactive trajectory explorer")
+
+### How Gemini 4 Neon Optimized OpenMM
+
+[![Optimization milestones on the Gemini 4 Neon Public speedup trajectory](assets/gemini-optimization-milestones.png)](https://0osigma.github.io/AccelerateMD/#gemini-panel "Open the interactive Gemini optimization milestones")
 
 ### How Claude Opus 5.5 Optimized OpenMM
 

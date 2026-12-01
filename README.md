@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://0osigma.github.io/AccelerateMD/"><img src="assets/readme-banner-terminal.png" alt="AccelerateMD" width="100%"></a>
+  <a href="https://0osigma.github.io/AccelerateMD/"><img src="assets/readme-banner.gif" alt="AccelerateMD" width="100%"></a>
   <h3>Can coding agents speed up molecular dynamics?</h3>
   <p>
     <a href="https://0osigma.github.io/AccelerateMD/"><img src="assets/readme-blog.png" alt="Read the blog" width="134" height="42"></a>

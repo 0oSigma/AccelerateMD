@@ -188,10 +188,17 @@ function initOpenMMAnalysis(models, explorer) {
     }
 
     const caption = figure.querySelector("figcaption");
-    figure.classList.add("analysis-interactive");
-    figure.replaceChildren(toolbar, frame, ...(filter ? [legend] : []));
-    if (inspectable) figure.append(readout);
-    if (caption) figure.append(caption);
+    let chart = figure;
+    if (figure.querySelector("img")) {
+      const disclosure = element("details", "analysis-chart-details");
+      chart = element("div");
+      disclosure.append(element("summary", null, `Interactive chart · ${series.length} models`), chart);
+      figure.insertBefore(disclosure, caption);
+    }
+    chart.classList.add("analysis-interactive");
+    chart.replaceChildren(toolbar, frame, ...(filter ? [legend] : []));
+    if (inspectable) chart.append(readout);
+    if (chart === figure && caption) chart.append(caption);
     render();
 
     if (!inspectable) return;
@@ -229,7 +236,7 @@ function initOpenMMAnalysis(models, explorer) {
     }
     viewport.addEventListener("scroll", updateTooltipPosition, {passive: true});
     new ResizeObserver(updateTooltipPosition).observe(frame);
-    figure.addEventListener("keydown", event => {
+    chart.addEventListener("keydown", event => {
       if (event.key === "Escape") {
         if (tooltip.hidden && !current) return;
         pinned = null;

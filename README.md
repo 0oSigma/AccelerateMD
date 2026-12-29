@@ -14,6 +14,8 @@ What we can evaluate is what we can optimize. This benchmark gives us a well-def
 
 ## News
 
+- <img src="https://img.shields.io/badge/SOURCE-059669?style=flat-square" alt="SOURCE" height="18"> **Dec 29, 2026** · The 20-hour Gemini 4 Neon optimized OpenMM 8.4.0 CUDA source branch (plus follow-up correctness, precision, and determinism fixes and parameter-offset reuse, passing all 27 core CUDA CTest suites) is now open-sourced under LGPL at [`0oSigma/openmm` (`acceleratemd-8.4.0`)](https://github.com/0oSigma/openmm/tree/acceleratemd-8.4.0).
+
 - <img src="https://img.shields.io/badge/UPDATE-0891B2?style=flat-square" alt="UPDATE" height="18"> **Dec 9, 2026** · The updated AccelerateMD report breaks down how Gemini 4 Neon sped up OpenMM, compares runtime across four GPUs, and benchmarks two specialized agent harnesses against a general-purpose coding agent under the same time budgets. [Read the updated report](https://0osigma.github.io/AccelerateMD/)
 
 - **Dec 1, 2026** · **Gemini 4 Neon** joins the leaderboard, bringing the total to eight models. It ranks first among the 8-hour runs with a **2.73×** speedup over stock OpenMM, ahead of **Claude Opus 5.5 (2.08×)**. After extending optimization to 20 hours on a single NVIDIA GeForce RTX 5090, Gemini 4 Neon reached **2.99×**, essentially matching the **3.00×** timing reference from NVIDIA’s expert-tuned cuPotential build without Prolate.
@@ -108,4 +110,4 @@ If you use this benchmark, its results, or the run traces in your research, plea
 
 The original project documentation, figures, and published run traces are licensed under CC BY-NC 4.0 to the extent the AccelerateMD contributors hold the rights to license those materials. You may share and adapt them for noncommercial purposes with attribution. Commercial reuse requires separate permission. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
-Third-party materials are governed by their respective terms. Future releases of modified OpenMM source code will follow the applicable upstream licenses, including the LGPL for the CUDA platform. [OpenMM 8.4.0 licensing](https://github.com/openmm/openmm/blob/8.4.0/docs-source/usersguide/library/01_introduction.rst#license)
+Third-party materials are governed by their respective terms. The released modified OpenMM 8.4.0 source branch ([`0oSigma/openmm` `acceleratemd-8.4.0`](https://github.com/0oSigma/openmm/tree/acceleratemd-8.4.0)) follows the applicable upstream licenses, including the LGPL for the CUDA platform. [OpenMM 8.4.0 licensing](https://github.com/openmm/openmm/blob/8.4.0/docs-source/usersguide/library/01_introduction.rst#license)
